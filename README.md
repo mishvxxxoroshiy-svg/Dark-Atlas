@@ -65,6 +65,7 @@ Copy `.env.example` to `.env.local` and configure server-only credentials before
 - [Architecture and product boundaries](docs/ARCHITECTURE.md)
 - [Initial security and production-readiness audit](docs/SECURITY_AUDIT.md)
 - [VANTA integration contract](docs/VANTA_INTEGRATION.md)
+- [Source recovery record](docs/RECOVERY.md)
 
 **Important:** the recovered code is a substantial functional prototype, not yet a production-hardened service. The initial audit identifies persistence, administrator bootstrap, rate limiting and evidence provenance as release blockers. Do not deploy with real user accounts or sensitive data until these are resolved.
 
