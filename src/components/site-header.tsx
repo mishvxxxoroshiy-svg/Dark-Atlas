@@ -20,6 +20,7 @@ export async function SiteHeader() {
     { href: "/graph", label: nav.graph },
     { href: "/forum", label: nav.community },
     { href: "/ai", label: nav.ai },
+    { href: "/sources", label: nav.sources },
   ];
 
   return (
