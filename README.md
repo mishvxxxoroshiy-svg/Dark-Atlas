@@ -67,7 +67,7 @@ Copy `.env.example` to `.env.local` and configure server-only credentials before
 - [VANTA integration contract](docs/VANTA_INTEGRATION.md)
 - [Source recovery record](docs/RECOVERY.md)
 
-**Important:** the recovered code is a substantial functional prototype, not yet a production-hardened service. The initial audit identifies persistence, administrator bootstrap, rate limiting and evidence provenance as release blockers. Do not deploy with real user accounts or sensitive data until these are resolved.
+**Important:** the recovered code is a substantial functional prototype, not yet a production-hardened service. The initial audit identifies persistence, rate limiting and evidence provenance as release blockers. Administrator bootstrap and production session-secret handling have received an initial hardening pass. Do not deploy with real user accounts or sensitive data until these are resolved.
 
 ## Source recovery
 
