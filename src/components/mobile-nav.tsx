@@ -2,43 +2,103 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  Archive,
+  Compass,
+  FileSearch,
+  Menu,
+  Network,
+  X,
+} from "lucide-react";
 
-export function MobileNav({
-  links,
-}: {
-  links: { href: string; label: string }[];
-}) {
+type NavLink = { href: string; label: string };
+
+const PRIMARY = [
+  { href: "/atlas", Icon: Compass },
+  { href: "/investigations", Icon: FileSearch },
+  { href: "/archive", Icon: Archive },
+  { href: "/graph", Icon: Network },
+] as const;
+
+export function MobileNav({ links }: { links: NavLink[] }) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const primaryLinks = PRIMARY.map((item) => ({
+    ...item,
+    label: links.find((link) => link.href === item.href)?.label ?? item.href,
+  }));
+  const secondaryLinks = links.filter(
+    (link) => !PRIMARY.some((item) => item.href === link.href)
+  );
 
   return (
-    <div className="lg:hidden">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-label={open ? "Close menu" : "Open menu"}
-        className="flex h-9 w-9 items-center justify-center border border-border text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-      </button>
-
+    <>
       {open && (
-        <nav className="absolute inset-x-0 top-14 z-50 border-b border-border bg-background/95 backdrop-blur lg:hidden">
-          <div className="mx-auto flex max-w-7xl flex-col px-4 py-2 sm:px-6">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-border/40 py-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground transition-colors last:border-0 hover:text-foreground"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <>
+          <button
+            type="button"
+            aria-label="Close navigation"
+            className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setOpen(false)}
+          />
+          <nav
+            aria-label="Additional navigation"
+            className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] rounded-xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
+          >
+            <div className="grid grid-cols-2 gap-1">
+              {secondaryLinks.map((link) => {
+                const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`flex min-h-12 items-center border border-transparent px-3 text-xs transition-colors ${active ? "border-primary/30 bg-primary/10 text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </>
       )}
-    </div>
+
+      <nav
+        aria-label="Primary mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-[65] border-t border-border/80 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl lg:hidden"
+      >
+        <div className="mx-auto grid h-14 max-w-xl grid-cols-5">
+          {primaryLinks.map(({ href, label, Icon }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-label={label}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex flex-col items-center justify-center gap-1 text-[9px] transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                {active && <span className="absolute inset-x-3 top-0 h-px bg-primary" />}
+                <Icon className="h-[18px] w-[18px]" strokeWidth={active ? 2 : 1.6} />
+                <span className="max-w-full truncate px-1">{label}</span>
+              </Link>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label={open ? "Close menu" : "More navigation"}
+            className={`flex flex-col items-center justify-center gap-1 text-[9px] transition-colors ${open ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            {open ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+            <span>More</span>
+          </button>
+        </div>
+      </nav>
+    </>
   );
 }
