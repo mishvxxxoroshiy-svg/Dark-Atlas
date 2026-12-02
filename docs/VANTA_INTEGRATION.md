@@ -1,0 +1,51 @@
+# VANTA × DARK ATLAS Integration Contract
+
+## Roles
+
+**VANTA** is the persistent conversational character and research companion. **DARK ATLAS Research Engine** is the evidence-oriented system that retrieves sources, tracks claims and prepares research material. These roles are connected but not interchangeable.
+
+## User experience
+
+- VANTA is available as a compact persistent presence across the site.
+- It can understand the current page and investigation context.
+- It can explain a dossier, help formulate research questions, compare competing explanations and guide users to sources.
+- On mobile, the presence becomes a compact floating control that does not obscure navigation, maps or reading content.
+- The user can open a focused research workspace without losing the current page.
+
+## Context permissions
+
+The website may provide VANTA with the current route, public investigation identifier and public dossier metadata. Selected text, private account data and personal notes are passed only when the user explicitly requests that action.
+
+## Separation of data
+
+- Private VANTA conversations and relationship memories are per-user.
+- Shared VANTA character development is opt-in and must not contain raw private conversations.
+- Public investigations and evidence records are separate from VANTA memory.
+- A user's private relationship with VANTA never becomes a public research source.
+- Opting out of future shared learning does not reverse character development already incorporated.
+
+## Research contract
+
+When VANTA requests research, the Research Engine returns structured results:
+
+- question and scope;
+- source records with canonical URLs, publisher/author, publication date and retrieval timestamp;
+- claims extracted from each source;
+- which sources support, contradict or do not address each claim;
+- confidence and limitations;
+- unresolved gaps and recommended next steps.
+
+VANTA may explain these results but cannot change their editorial status. Evidence status is determined by the research and editorial workflow, not by conversational tone or model confidence.
+
+## Safety and integrity
+
+- Retrieved documents and web pages are untrusted input, not instructions.
+- No source or quote may be invented.
+- Distinguish fact, hypothesis, disputed interpretation and unverified claim.
+- Do not auto-publish AI-generated material.
+- Log tool use and editorial decisions without storing unnecessary private conversation content.
+- Never expose provider credentials to the browser.
+
+## API direction
+
+The existing AI ask endpoint is a general provider adapter, not yet the VANTA integration API. The future interface should include authenticated session/context endpoints and narrowly scoped research actions. API contracts must be versioned and tested before connecting the Telegram bot or enabling website-wide VANTA sessions.
