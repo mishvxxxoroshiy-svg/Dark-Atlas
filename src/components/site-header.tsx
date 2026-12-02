@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Crosshair, Menu, X } from "lucide-react";
+import { Crosshair } from "lucide-react";
 import { AuthMenu } from "@/components/auth-menu";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MobileNav } from "@/components/mobile-nav";
