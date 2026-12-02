@@ -55,7 +55,7 @@ export default async function RootLayout({
         className={`${display.variable} ${sans.variable} ${mono.variable} min-h-screen bg-background font-sans antialiased`}
       >
         <LocaleProvider initialLocale={locale}>
-          <div className="flex min-h-screen flex-col">
+          <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
