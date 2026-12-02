@@ -14,6 +14,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 # Runtime data
 pids
 *.pid
+
 *.seed
 *.pid.lock
 
@@ -23,6 +24,9 @@ lib-cov
 # Coverage directory used by tools like istanbul
 coverage
 *.lcov
+
+# IDE
+*.idea
 
 # nyc test coverage
 .nyc_output
@@ -105,12 +109,6 @@ dist
 .temp
 .cache
 
-# vitepress build output
-**/.vitepress/dist
-
-# vitepress cache directory
-**/.vitepress/cache
-
 # Docusaurus cache and generated files
 .docusaurus
 
@@ -135,4 +133,27 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+pages/_studio/
+
+# Build artifacts, installers and archives
+.next-*/
+/build/
+*.exe
+*.msi
+*.dll
+*.dmg
+*.pkg
+*.deb
+*.rpm
+*.AppImage
+*.apk
+*.aab
+*.ipa
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tar.xz
 

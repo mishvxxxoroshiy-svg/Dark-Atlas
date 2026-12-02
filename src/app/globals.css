@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 18% 5%;
+    --foreground: 210 25% 88%;
+    --card: 220 16% 7%;
+    --card-foreground: 210 25% 88%;
+    --popover: 220 17% 8%;
+    --popover-foreground: 210 25% 88%;
+    --primary: 352 58% 39%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 13%;
+    --secondary-foreground: 210 20% 80%;
+    --muted: 220 14% 12%;
+    --muted-foreground: 215 12% 55%;
+    --accent: 352 58% 45%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 12% 16%;
+    --input: 220 12% 18%;
+    --ring: 352 58% 45%;
+    --radius: 0.375rem;
+    --glow: 352 58% 50%;
+  }
+
+  .dark {
+    --background: 220 18% 5%;
+    --foreground: 210 25% 88%;
+    --card: 220 16% 7%;
+    --card-foreground: 210 25% 88%;
+    --popover: 220 17% 8%;
+    --popover-foreground: 210 25% 88%;
+    --primary: 352 58% 39%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 220 14% 13%;
+    --secondary-foreground: 210 20% 80%;
+    --muted: 220 14% 12%;
+    --muted-foreground: 215 12% 55%;
+    --accent: 352 58% 45%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 220 12% 16%;
+    --input: 220 12% 18%;
+    --ring: 352 58% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: hsl(352 58% 39% / 0.55);
+    color: #f5f7fa;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    letter-spacing: 0.02em;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .scanlines {
+    background-image: repeating-linear-gradient(
+      0deg,
+      hsl(0 0% 100% / 0.025) 0px,
+      hsl(0 0% 100% / 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  }
+
+  .grid-bg {
+    background-image: linear-gradient(
+        hsl(210 20% 100% / 0.035) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, hsl(210 20% 100% / 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  }
+
+  .corner-frame {
+    position: relative;
+  }
+
+  .corner-frame::before,
+  .corner-frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: hsl(352 58% 45% / 0.6);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .corner-frame::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .corner-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
