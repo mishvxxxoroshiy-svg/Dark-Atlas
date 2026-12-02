@@ -6,10 +6,17 @@ import type { SessionUser } from "./auth-types";
 import type { Role } from "./auth-types";
 
 const COOKIE = "da-session";
-const SECRET = process.env.AUTH_SECRET ?? "dark-atlas-dev-secret";
+function signingSecret(): string {
+  const configured = process.env.AUTH_SECRET;
+  if (configured) return configured;
+  if (process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET must be configured in production.");
+  }
+  return "dark-atlas-dev-secret";
+}
 
 function sign(value: string): string {
-  return createHmac("sha256", SECRET).update(value).digest("hex");
+  return createHmac("sha256", signingSecret()).update(value).digest("hex");
 }
 
 function makeToken(userId: string): string {
@@ -62,6 +69,7 @@ export async function setSessionCookie(userId: string): Promise<void> {
   const store = await cookies();
   store.set(COOKIE, makeToken(userId), {
     httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
     maxAge: 60 * 60 * 24 * 30,
@@ -75,7 +83,8 @@ export async function clearSessionCookie(): Promise<void> {
 
 export async function registerUser(
   username: string,
-  password: string
+  password: string,
+  bootstrapAdmin = false
 ): Promise<{ ok: true; user: SessionUser } | { ok: false; error: string }> {
   const name = username.trim();
   if (name.length < 3 || name.length > 32) {
@@ -85,12 +94,14 @@ export async function registerUser(
   if (password.length < 6) return { ok: false, error: "password-length" };
   if (findUserByName(name)) return { ok: false, error: "username-taken" };
 
-  const first = db().users.length === 0;
+  const alreadyHasAdmin = db().users.some((existing) => existing.role === "admin");
+  if (bootstrapAdmin && alreadyHasAdmin) return { ok: false, error: "admin-already-bootstrapped" };
+
   const user: StoredUser = {
     id: `u-${randomBytes(6).toString("hex")}`,
     username: name,
     passwordHash: hashPassword(password),
-    role: first ? "admin" : "member",
+    role: bootstrapAdmin ? "admin" : "member",
     createdAt: new Date().toISOString(),
     banned: false,
   };
