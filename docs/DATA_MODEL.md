@@ -53,7 +53,7 @@ RLS is defense in depth, not a replacement for service-layer authorization. Back
 - Use UUID primary keys and indexes on foreign keys, ownership columns, status, and chronological access paths.
 - Keep high-volume event streams partitionable by time when measured volume justifies it.
 - Use a transactional outbox for reliable background job dispatch; do not make external network calls inside database transactions.
-- Use object storage for binary files and source snapshots, with content hashes and lifecycle policies.
+- Use object storage for binary files and source snapshots, with content hashes and lifecycle policies. Rate-limit subjects must be HMAC-SHA-256 digests made with a server-only pepper; never store raw IP addresses or use an unkeyed hash of an IP as the rate-limit key.
 - Use connection pooling appropriate to the host (for example, a managed pooler); never open an unbounded connection per request.
 - Apply additive migrations first, backfill, dual-read/dual-write only when required, verify parity, then switch reads and remove legacy code in a later migration.
 - Backups must be encrypted, automated, and tested through restore drills. A backup that has never been restored is not a verified recovery plan.
