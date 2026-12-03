@@ -16,7 +16,7 @@ export default async function GraphPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
       <div className="corner-frame flex flex-wrap items-baseline justify-between gap-3 border border-white/[0.07] bg-gradient-to-r from-white/[0.035] to-transparent p-5 sm:p-6">
-        <div><p className="atlas-kicker text-primary">RELATIONSHIP INTELLIGENCE / GRAPH</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{dict(locale).nav.graph}</h1>
+        <div><p className="atlas-kicker text-primary">RELATIONSHIP INTELLIGENCE / GRAPH</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{dict(locale).nav.graph}</h1></div>
         <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground/70">
           {t.markers}: {GRAPH_ENTITIES.length} · {t.connections}: {GRAPH_LINKS.length}
         </div>
