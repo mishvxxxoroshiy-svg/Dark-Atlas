@@ -10,6 +10,7 @@ DECLARE
   v_evidence_id uuid;
   v_assessment_id uuid;
   v_history_count integer;
+  v_claim_revision_count integer;
   v_revision_count integer;
   v_protected_count integer;
   v_linked_account_id uuid;
@@ -25,6 +26,18 @@ BEGIN
   INSERT INTO research_claims (investigation_id, statement, created_by)
   VALUES (v_investigation_id, '{"ru":"Test claim","en":"Test claim"}', v_account_id)
   RETURNING id INTO v_claim_id;
+
+  UPDATE research_claims
+  SET confidence = 'documented', review_status = 'under_review'
+  WHERE id = v_claim_id;
+
+  SELECT count(*) INTO v_claim_revision_count
+  FROM research_claim_revisions r
+  WHERE r.claim_id = v_claim_id;
+
+  IF v_claim_revision_count <> 1 THEN
+    RAISE EXCEPTION 'Expected one claim revision snapshot, got %', v_claim_revision_count;
+  END IF;
 
   INSERT INTO source_records (canonical_url, title)
   VALUES ('https://example.invalid/ci-schema-smoke', 'CI source')
