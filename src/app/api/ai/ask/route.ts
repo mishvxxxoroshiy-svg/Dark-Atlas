@@ -24,8 +24,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "bad-request" }, { status: 400 });
   }
 
-  const question = typeof body.question === "string" ? body.question : "";
-  const requestedLocale = typeof body.locale === "string" ? body.locale : "ru";
+  const data = body as Record<string, unknown>;
+  const question = typeof data.question === "string" ? data.question : "";
+  const requestedLocale = typeof data.locale === "string" ? data.locale : "ru";
   const locale = SUPPORTED_LOCALES.has(requestedLocale) ? requestedLocale : "ru";
 
   const result = await askAi(question, locale);
