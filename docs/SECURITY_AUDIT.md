@@ -12,9 +12,9 @@ This audit reflects a source review of the recovered `dev` code and the first ha
 
 ### 2. Request throttling — open blocker
 
-The AI ask route now requires an authenticated session, reads JSON through a bounded streaming parser (8 KiB maximum), and validates the request shape and locale. Registration and login use the same bounded parser. This reduces anonymous quota abuse and oversized-body risk, but it is not a substitute for distributed rate limiting. Authentication endpoints and AI requests still lack shared per-IP/per-account throttles, abuse monitoring and provider spend ceilings.
+The AI ask route now requires an authenticated session, reads JSON through a bounded streaming parser (8 KiB maximum), and validates the request shape and locale. Registration and login use the same bounded parser. PostgreSQL migration 0005 now defines an atomic shared rate-limit function, but the running JSON-store application does not call it yet. Authentication endpoints and AI requests therefore still lack effective shared per-IP/per-account throttles, abuse monitoring and provider spend ceilings.
 
-**Required:** add distributed throttles, abuse monitoring and provider spend ceilings before enabling the AI endpoint for a broad public audience. Revisit whether any AI features should be public.
+**Required:** wire the PostgreSQL rate-limit function into authentication, OAuth, AI and community routes after the database adapter is live; add abuse monitoring and provider spend ceilings before enabling the AI endpoint for a broad public audience. Revisit whether any AI features should be public.
 
 ### 3. AI output is not evidence-grounded — open blocker
 
