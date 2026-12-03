@@ -12,8 +12,9 @@ export async function POST(request: Request) {
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ error: "bad-request" }, { status: 400 });
   }
-  const username = typeof body?.username === "string" ? body.username : "";
-  const password = typeof body?.password === "string" ? body.password : "";
+  const data = body as Record<string, unknown>;
+  const username = typeof data.username === "string" ? data.username : "";
+  const password = typeof data.password === "string" ? data.password : "";
 
   const user = await verifyLogin(username, password);
   if (!user) {
