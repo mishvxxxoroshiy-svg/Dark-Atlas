@@ -48,12 +48,15 @@ BEGIN
     OLD.assessed_by, OLD.assessed_at,
     nullif(current_setting('app.account_id', true), '')::uuid
   );
+  IF TG_OP = 'DELETE' THEN
+    RETURN OLD;
+  END IF;
   RETURN NEW;
 END;
-$$;
+$;
 
 CREATE TRIGGER claim_source_assessment_history_trigger
-  BEFORE UPDATE ON claim_source_assessments
+  BEFORE UPDATE OR DELETE ON claim_source_assessments
   FOR EACH ROW EXECUTE FUNCTION record_claim_source_assessment_history();
 
 -- Snapshot each investigation version before it is edited. This captures the full
