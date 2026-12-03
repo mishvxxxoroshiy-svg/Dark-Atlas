@@ -77,3 +77,18 @@ The interface supports `ru`, `en` and `kk`. The current content helpers provide 
 - Add backups, restore drills, retention policies and account deletion workflows.
 - Apply request limits to authentication, AI and user-generated-content endpoints.
 - Verify mobile map usability, keyboard access and reduced-motion behavior.
+
+
+## Durable data foundation
+
+The first PostgreSQL domain migration is now defined at `db/migrations/0001_core_identity_research.sql`. It introduces account identities and sessions, registration verification, investigations, claims, evidence, sources and source snapshots, claim/source assessments, hypotheses and revisions, contradictions, graph entities and relationships, community branches and moderation, and separated VANTA persona/private-memory records.
+
+This is a schema foundation only. The active application still uses `src/lib/store.ts`; production cutover is blocked until the database adapter, migration runner, data backfill, row-level-security tests, backups and restore drills are implemented. See `docs/DATA_MODEL.md`.
+
+## Identity providers
+
+The stable internal account can link Telegram, Google, Yandex ID, Apple and password credentials. Provider identities are keyed by immutable provider subject, never by email. Account linking requires an authenticated, explicit action. Each provider flow must use server-side authorization-code processing, state validation, PKCE where supported, OIDC nonce and issuer/audience/signature/expiry checks as applicable. Provider buttons remain disabled until credentials and callback validation are configured. See `docs/IDENTITY_AND_AUTH.md`.
+
+## Registration protection
+
+Registration uses a branded DARK ATLAS presentation around a server-verified managed challenge. Cloudflare Turnstile is the initial provider candidate; its Siteverify response must be checked server-side for every registration. A custom visual puzzle is not considered a security control unless it has server-issued, expiring, single-use challenges and has passed adversarial testing. Rate limiting remains a separate mandatory layer. See `docs/CAPTCHA_AND_ABUSE.md`.
