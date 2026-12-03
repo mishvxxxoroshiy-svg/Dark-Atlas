@@ -14,6 +14,7 @@ DECLARE
   v_revision_count integer;
   v_protected_count integer;
   v_linked_account_id uuid;
+  v_rate_allowed boolean;
 BEGIN
   INSERT INTO accounts (display_name)
   VALUES ('DARK ATLAS CI fixture')
@@ -111,6 +112,18 @@ BEGIN
 
   IF v_linked_account_id IS NOT NULL THEN
     RAISE EXCEPTION 'Telegram challenge was replayable';
+  END IF;
+
+  SELECT consume_rate_limit('ai_ask', digest('ci-rate-limit-subject', 'sha256'), 60, 1)
+    INTO v_rate_allowed;
+  IF NOT v_rate_allowed THEN
+    RAISE EXCEPTION 'First rate-limit request should be allowed';
+  END IF;
+
+  SELECT consume_rate_limit('ai_ask', digest('ci-rate-limit-subject', 'sha256'), 60, 1)
+    INTO v_rate_allowed;
+  IF v_rate_allowed THEN
+    RAISE EXCEPTION 'Second rate-limit request should be blocked';
   END IF;
 
   SELECT count(*) INTO v_protected_count
