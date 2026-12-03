@@ -12,9 +12,9 @@ This audit reflects a source review of the recovered `dev` code and the first ha
 
 ### 2. Request throttling — open blocker
 
-The AI ask route and authentication endpoints do not implement distributed rate limiting in the reviewed code. The AI route is callable without an authenticated session.
+The AI ask route now requires an authenticated session, rejects oversized declared request bodies and validates the request shape and locale. This reduces anonymous quota abuse, but it is not a substitute for distributed rate limiting. Authentication endpoints and AI requests still lack shared per-IP/per-account throttles, abuse monitoring and provider spend ceilings.
 
-**Required:** add per-IP and per-account throttles, payload limits, abuse monitoring and provider spend ceilings. Decide explicitly which AI features are public.
+**Required:** add distributed throttles, abuse monitoring and provider spend ceilings before enabling the AI endpoint for a broad public audience. Revisit whether any AI features should be public.
 
 ### 3. AI output is not evidence-grounded — open blocker
 
@@ -23,6 +23,10 @@ The AI ask route and authentication endpoints do not implement distributed rate 
 **Required:** label this feature as a general AI assistant until source retrieval and evidence attribution exist. Research conclusions must be backed by source records and editorial review.
 
 ## First hardening pass completed
+
+### AI endpoint access and request validation
+
+The AI ask endpoint now requires a valid signed-in session, rejects requests whose declared `Content-Length` exceeds 8 KiB, validates that the JSON body is an object, and falls back to Russian for unsupported locale values. This is a baseline access-control improvement; distributed rate limiting remains an open blocker.
 
 ### Administrator bootstrap
 
