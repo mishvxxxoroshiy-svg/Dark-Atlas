@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { currentUser } from "@/lib/auth";
 import { askAi } from "@/lib/ai-engine";
 import { db, save } from "@/lib/store";
+import { readJsonBody } from "@/lib/request";
 
 const MAX_BODY_BYTES = 8 * 1024;
 const SUPPORTED_LOCALES = new Set(["ru", "en", "kk"]);
@@ -13,12 +14,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "unauthorized" }, { status: 401 });
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > MAX_BODY_BYTES) {
-    return NextResponse.json({ ok: false, reason: "payload-too-large" }, { status: 413 });
+  const parsed = await readJsonBody(request, MAX_BODY_BYTES);
+  if (!parsed.ok) {
+    const status = parsed.reason === "too-large" ? 413 : 400;
+    return NextResponse.json({ ok: false, reason: parsed.reason }, { status });
   }
-
-  const body = await request.json().catch(() => null);
+  const body = parsed.value;
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ ok: false, reason: "bad-request" }, { status: 400 });
   }
