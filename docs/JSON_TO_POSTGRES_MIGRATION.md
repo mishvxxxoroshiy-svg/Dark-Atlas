@@ -63,6 +63,36 @@ The account trigger inserts `member` by default. When migrating a legacy adminis
 - **Rollback:** if any invariant or canary fails, switch the deployment back to the preserved JSON snapshot and discard the failed target database. Never attempt an unverified reverse sync.
 - **Retire JSON:** only after a monitored stability window and a verified restore drill.
 
+## Runtime call-site inventory (2026-12-03)
+
+The current route inventory confirms that the JSON adapter is not isolated behind a
+repository interface yet. These API handlers directly import and mutate the JSON
+store and must be moved to asynchronous domain repositories before PostgreSQL can
+become the runtime source of truth:
+
+- `src/app/api/admin/content-status/route.ts`
+- `src/app/api/admin/users/route.ts`
+- `src/app/api/ai/ask/route.ts` (operational AI log only)
+- `src/app/api/forum/moderate/route.ts`
+- `src/app/api/forum/reactions/route.ts`
+- `src/app/api/forum/replies/route.ts`
+- `src/app/api/forum/reports/route.ts`
+- `src/app/api/forum/threads/route.ts`
+
+Authentication is also coupled to JSON storage in `src/lib/auth.ts`: registration,
+login, current-session lookup, user lookup, role checks, and session issuance all
+read or mutate `db.json`. `src/lib/store.ts` is therefore a compatibility adapter,
+not a replaceable backend with the same synchronous API. The new repository layer
+must be asynchronous and transaction-aware; route handlers and authentication
+services must be migrated together.
+
+The first migration slice should be identity and sessions (accounts, password
+credentials, roles, hashed session tokens), followed by forum branches/posts,
+reactions/reports/moderation, editorial status, and finally operational AI logs.
+Do not migrate the AI log's prompts or response bodies: the existing log contract is
+metadata-only. Preserve role semantics and the bootstrap-admin guard during the
+identity cutover.
+
 ## Release gates
 
 Do not switch the production runtime to PostgreSQL until:
