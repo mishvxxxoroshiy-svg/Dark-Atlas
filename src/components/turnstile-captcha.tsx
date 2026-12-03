@@ -33,7 +33,7 @@ export function TurnstileCaptcha({
 }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
   const copy = {
-    ru: { unavailable: "{copy.unavailable}", title: "{copy.title}", label: "Подтвердите, что вы не робот" },
+    ru: { unavailable: "Проверка регистрации будет доступна после настройки ключей CAPTCHA.", title: "VANTA · Проверка доступа", label: "Подтвердите, что вы не робот" },
     en: { unavailable: "Registration verification will be available after CAPTCHA keys are configured.", title: "VANTA · Access verification", label: "Verify that you are human" },
     kk: { unavailable: "CAPTCHA кілттері бапталғаннан кейін тіркеуді тексеру қолжетімді болады.", title: "VANTA · Қолжетімділікті тексеру", label: "Робот емес екеніңізді растаңыз" },
   }[locale];
@@ -65,7 +65,7 @@ export function TurnstileCaptcha({
   if (!siteKey) {
     return (
       <div className="border border-border/70 bg-background/50 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
-        Проверка регистрации будет доступна после настройки ключей CAPTCHA.
+        {copy.unavailable}
       </div>
     );
   }
@@ -73,7 +73,7 @@ export function TurnstileCaptcha({
   return (
     <div className="border border-border/70 bg-background/50 p-3">
       <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
-        VANTA · Проверка доступа
+        {copy.title}
       </div>
       <Script
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
