@@ -1,11 +1,32 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { registerUser, setSessionCookie } from "@/lib/auth";
+import { verifyRegistrationCaptcha } from "@/lib/turnstile";
+
+const MAX_BODY_BYTES = 8 * 1024;
 
 export async function POST(request: Request) {
+  const contentLength = Number(request.headers.get("content-length") ?? 0);
+  if (contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "payload-too-large" }, { status: 413 });
+  }
+
   const body = await request.json().catch(() => null);
-  const username = typeof body?.username === "string" ? body.username : "";
-  const password = typeof body?.password === "string" ? body.password : "";
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "bad-request" }, { status: 400 });
+  }
+
+  const username = typeof body.username === "string" ? body.username : "";
+  const password = typeof body.password === "string" ? body.password : "";
+  const captchaToken = typeof body.captchaToken === "string" ? body.captchaToken : "";
+
+  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
+  const remoteIp = request.headers.get("cf-connecting-ip") ?? forwarded;
+  const captcha = await verifyRegistrationCaptcha(captchaToken, remoteIp);
+  if (!captcha.ok) {
+    const status = captcha.reason === "not-configured" || captcha.reason === "verification-unavailable" ? 503 : 400;
+    return NextResponse.json({ error: "captcha-required" }, { status });
+  }
 
   const configuredToken = process.env.ADMIN_BOOTSTRAP_TOKEN;
   const suppliedToken = request.headers.get("x-admin-bootstrap-token") ?? "";
