@@ -53,7 +53,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER claim_source_assessment_history_trigger
   BEFORE UPDATE OR DELETE ON claim_source_assessments
