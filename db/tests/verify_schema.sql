@@ -59,6 +59,15 @@ BEGIN
     RAISE EXCEPTION 'Expected one immutable assessment history row, got %', v_history_count;
   END IF;
 
+  DELETE FROM claim_source_assessments WHERE id = v_assessment_id;
+  SELECT count(*) INTO v_history_count
+  FROM claim_source_assessment_history h
+  WHERE h.assessment_id = v_assessment_id;
+
+  IF v_history_count <> 2 THEN
+    RAISE EXCEPTION 'Expected delete to preserve a second history row, got %', v_history_count;
+  END IF;
+
   UPDATE investigations
   SET status = 'review'
   WHERE id = v_investigation_id;
