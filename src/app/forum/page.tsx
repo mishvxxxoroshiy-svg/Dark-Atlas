@@ -32,8 +32,8 @@ export default async function ForumPage() {
   const categoryOptions = CATEGORIES.map((c) => ({ id: c.id, name: pick(c.name, locale) }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-      <header className="corner-frame border border-border/70 bg-card/30 p-6">
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
+      <header className="corner-frame relative overflow-hidden rounded-sm border border-white/[0.075] bg-gradient-to-br from-white/[0.05] to-transparent p-6 sm:p-8">
         <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
           Dark Atlas · {dict(locale).nav.community}
         </p>
@@ -55,14 +55,14 @@ export default async function ForumPage() {
             {t.threadEmpty}
           </p>
         ) : (
-          <ul className="mt-4 divide-y divide-border/60 border border-border/60">
+          <ul className="mt-4 divide-y divide-white/[0.07] overflow-hidden rounded-sm border border-white/[0.07]">
             {threads.map((thread) => {
               const cat = getCategory(thread.categoryId as CategoryId);
               const up = thread.replies.reduce((acc, r) => acc + r.reactions.up, 0);
               return (
                 <li
                   key={thread.id}
-                  className={`bg-card/20 p-4 transition-colors hover:bg-card/40 ${thread.pinned ? "border-l-2 border-l-primary" : ""}`}
+                  className={`bg-white/[0.018] p-4 transition-colors hover:bg-white/[0.045] sm:p-5 ${thread.pinned ? "border-l-2 border-l-primary" : ""}`}
                 >
                   <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em]">
                     <span style={{ color: cat.color }}>

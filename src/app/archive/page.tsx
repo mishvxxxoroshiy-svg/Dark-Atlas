@@ -18,8 +18,8 @@ export default async function ArchivePage() {
   const sorted = [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold tracking-wide">{dict(locale).nav.archive}</h1>
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="atlas-kicker text-primary">DOCUMENTS / REFERENCE ARCHIVE</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{dict(locale).nav.archive}</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.archiveLead}</p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -29,7 +29,7 @@ export default async function ArchivePage() {
           return (
             <article
               key={a.id}
-              className="corner-frame group border border-border/70 bg-card/30 p-5 transition-colors hover:border-primary/30"
+              className="corner-frame group relative overflow-hidden rounded-sm border border-white/[0.075] bg-gradient-to-br from-white/[0.045] to-transparent p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-white/[0.035]"
             >
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.2em]">
                 <span style={{ color: cat.color }}>{pick(cat.name, locale)}</span>
@@ -40,7 +40,7 @@ export default async function ArchivePage() {
                   {a.readMinutes} {t.minutes}
                 </span>
               </div>
-              <h2 className="mt-3 font-display text-lg font-medium leading-snug tracking-wide">
+              <h2 className="mt-4 font-display text-xl font-medium leading-snug tracking-wide">
                 <Link href={`/archive/${a.slug}`} className="hover:text-primary/90">
                   {pick(a.title, locale)}
                 </Link>

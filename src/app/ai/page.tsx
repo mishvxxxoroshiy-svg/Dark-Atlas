@@ -14,8 +14,8 @@ export default async function AiPage() {
   const t = d.ui;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold tracking-wide">{d.nav.ai}</h1>
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="atlas-kicker text-primary">RESEARCH INTERFACE / INDEPENDENT ENGINE</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{d.nav.ai}</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.aiOfflineNote}</p>
 
       <AiPanel
@@ -34,7 +34,7 @@ export default async function AiPage() {
         }}
       />
 
-      <section className="mt-10 border-t border-border/60 pt-6">
+      <section className="atlas-panel mt-10 rounded-sm p-5 sm:p-6">
         <h2 className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
           {t.aiModules}
         </h2>

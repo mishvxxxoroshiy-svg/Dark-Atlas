@@ -22,8 +22,8 @@ export default async function InvestigationsPage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold tracking-wide">
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
+      <p className="atlas-kicker text-primary">CASE FILES / ACTIVE INTELLIGENCE</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">
         {dict(locale).nav.investigations}
       </h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.casesLead}</p>
@@ -34,7 +34,7 @@ export default async function InvestigationsPage() {
           return (
             <article
               key={inv.id}
-              className="corner-frame group relative border border-border/70 bg-card/30 p-5 transition-colors hover:border-primary/30 sm:p-6"
+              className="corner-frame group relative overflow-hidden rounded-sm border border-white/[0.075] bg-gradient-to-br from-white/[0.045] to-transparent p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-white/[0.035] sm:p-6"
             >
               <div className="flex flex-wrap items-center gap-2 font-mono text-[9px] uppercase tracking-[0.22em]">
                 <span style={{ color: cat.color }}>
@@ -56,7 +56,7 @@ export default async function InvestigationsPage() {
                 </span>
               </div>
 
-              <h2 className="mt-3 font-display text-xl font-medium leading-snug tracking-wide">
+              <h2 className="mt-4 font-display text-xl font-medium leading-snug tracking-wide sm:text-2xl">
                 <Link href={`/investigations/${inv.slug}`} className="hover:text-primary/90">
                   {pick(inv.title, locale)}
                 </Link>
