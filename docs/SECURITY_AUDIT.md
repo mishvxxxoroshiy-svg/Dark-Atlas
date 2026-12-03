@@ -12,7 +12,7 @@ This audit reflects a source review of the recovered `dev` code and the first ha
 
 ### 2. Request throttling — open blocker
 
-The AI ask route now requires an authenticated session, rejects oversized declared request bodies and validates the request shape and locale. This reduces anonymous quota abuse, but it is not a substitute for distributed rate limiting. Authentication endpoints and AI requests still lack shared per-IP/per-account throttles, abuse monitoring and provider spend ceilings.
+The AI ask route now requires an authenticated session, reads JSON through a bounded streaming parser (8 KiB maximum), and validates the request shape and locale. Registration and login use the same bounded parser. This reduces anonymous quota abuse and oversized-body risk, but it is not a substitute for distributed rate limiting. Authentication endpoints and AI requests still lack shared per-IP/per-account throttles, abuse monitoring and provider spend ceilings.
 
 **Required:** add distributed throttles, abuse monitoring and provider spend ceilings before enabling the AI endpoint for a broad public audience. Revisit whether any AI features should be public.
 
@@ -26,7 +26,7 @@ The AI ask route now requires an authenticated session, rejects oversized declar
 
 ### AI endpoint access and request validation
 
-The AI ask endpoint now requires a valid signed-in session, rejects requests whose declared `Content-Length` exceeds 8 KiB, validates that the JSON body is an object, and falls back to Russian for unsupported locale values. This is a baseline access-control improvement; distributed rate limiting remains an open blocker.
+The AI ask endpoint now requires a valid signed-in session, parses the request stream with an 8 KiB hard limit (including requests without `Content-Length`), validates that the JSON body is an object, and falls back to Russian for unsupported locale values. Login and registration also use the bounded parser. This is a baseline access-control improvement; distributed rate limiting remains an open blocker.
 
 ### Administrator bootstrap
 
@@ -56,3 +56,9 @@ Production no longer silently falls back to a hard-coded signing secret. Session
 - Test authentication, role boundaries, forum moderation and mobile navigation.
 - Test data persistence across restarts and multiple instances after database migration.
 - Perform a security review before accepting real accounts or sensitive submissions.
+
+### Registration CAPTCHA
+
+Registration now includes a branded Turnstile widget and server-side Siteverify validation. Production fails closed unless the server secret and explicit allowed-hostname list are configured. The server checks the successful verification result, the `register` action and hostname. Local development may run without external CAPTCHA credentials; this bypass is disabled in production.
+
+This is not yet a distributed abuse-control system. Shared rate limits, monitoring and provider spend ceilings remain release blockers. See `docs/CAPTCHA_AND_ABUSE.md`.
