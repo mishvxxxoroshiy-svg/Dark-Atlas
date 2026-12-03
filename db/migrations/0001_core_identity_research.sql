@@ -34,7 +34,7 @@ BEGIN
   INSERT INTO account_roles (account_id, role) VALUES (NEW.id, 'member');
   RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER accounts_default_member_role
   AFTER INSERT ON accounts
