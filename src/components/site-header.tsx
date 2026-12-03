@@ -24,28 +24,28 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[hsl(224_24%_4%_/_0.88)] shadow-[0_10px_40px_hsl(225_50%_2%_/_0.22)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[hsl(224_24%_4%_/_0.76)]">
+      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="DARK ATLAS">
-          <span className="flex h-8 w-8 items-center justify-center border border-primary/50 bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-sm border border-primary/45 bg-gradient-to-br from-primary/20 to-sky-300/[0.06] text-primary shadow-[0_0_24px_hsl(350_70%_45%_/_0.12)] transition-colors group-hover:border-primary/75 group-hover:bg-primary/20">
             <Crosshair className="h-4.5 w-4.5" strokeWidth={1.5} />
           </span>
           <span className="leading-none">
-            <span className="block font-display text-[15px] font-semibold tracking-[0.22em] text-foreground">
+            <span className="block font-display text-[15px] font-semibold tracking-[0.24em] text-foreground">
               DARK ATLAS
             </span>
-            <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.3em] text-muted-foreground">
+            <span className="mt-1 block font-mono text-[8px] uppercase tracking-[0.28em] text-muted-foreground">
               {brand}
             </span>
           </span>
         </Link>
 
-        <nav className="ml-6 hidden items-center gap-1 lg:flex" aria-label="Основная навигация">
+        <nav className="ml-5 hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 lg:flex" aria-label="Основная навигация">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+              className="rounded-full px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -58,7 +58,7 @@ export async function SiteHeader() {
           <MobileNav links={links} />
         </div>
       </div>
-      <div className="h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-primary/50 to-sky-300/25 to-transparent" />
     </header>
   );
 }
