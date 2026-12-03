@@ -19,6 +19,8 @@ This roadmap tracks implementation state, not aspirations. A task is marked comp
 
 ## Phase B — runtime database adoption
 
+- [x] Inventory the active JSON store and document an exact entity-by-entity import map and rollback/cutover plan.
+- [x] Add PostgreSQL compatibility structures for legacy IDs, branch category/pinning, editorial content status, and operational AI logs.
 - [ ] Provision managed PostgreSQL with separate migration, web-runtime and bot-runtime credentials.
 - [ ] Add a maintained PostgreSQL driver and typed repository/service layer.
 - [ ] Add migration ledger/runner with locking and deployment-safe rollback strategy.
