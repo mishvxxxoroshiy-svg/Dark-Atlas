@@ -26,10 +26,17 @@ declare global {
 
 export function TurnstileCaptcha({
   onToken,
+  locale,
 }: {
   onToken: (token: string) => void;
+  locale: "ru" | "en" | "kk";
 }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const copy = {
+    ru: { unavailable: "{copy.unavailable}", title: "{copy.title}", label: "Подтвердите, что вы не робот" },
+    en: { unavailable: "Registration verification will be available after CAPTCHA keys are configured.", title: "VANTA · Access verification", label: "Verify that you are human" },
+    kk: { unavailable: "CAPTCHA кілттері бапталғаннан кейін тіркеуді тексеру қолжетімді болады.", title: "VANTA · Қолжетімділікті тексеру", label: "Робот емес екеніңізді растаңыз" },
+  }[locale];
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const [scriptReady, setScriptReady] = useState(false);
@@ -73,7 +80,7 @@ export function TurnstileCaptcha({
         strategy="afterInteractive"
         onReady={() => setScriptReady(true)}
       />
-      <div ref={containerRef} aria-label="Проверка, что вы не робот" />
+      <div ref={containerRef} aria-label={copy.label} />
     </div>
   );
 }
