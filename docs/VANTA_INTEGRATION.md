@@ -2,13 +2,13 @@
 
 ## Roles
 
-**VANTA** is the persistent conversational character and research companion. **DARK ATLAS Research Engine** is the evidence-oriented system that retrieves sources, tracks claims and prepares research material. These roles are connected but not interchangeable.
+**VANTA** is an independent persistent conversational personality that lives on the website. **DARK ATLAS Research Engine** is a separate evidence-oriented subsystem that retrieves sources, tracks claims and prepares research material. VANTA is not the investigator, research orchestrator, evidence analyst, or editorial authority. Sharing a website shell does not merge their responsibilities or state.
 
 ## User experience
 
 - VANTA is available as a compact persistent presence across the site.
 - It can understand the current page and investigation context.
-- It can explain a dossier, help formulate research questions, compare competing explanations and guide users to sources.
+- VANTA's ordinary conversation remains independent of the research engine. A user may separately navigate to the research workspace; any future handoff must be explicit, user-initiated, and narrowly scoped.
 - On mobile, the presence becomes a compact floating control that does not obscure navigation, maps or reading content.
 - The user can open a focused research workspace without losing the current page.
 
@@ -24,9 +24,9 @@ The website may provide VANTA with the current route, public investigation ident
 - A user's private relationship with VANTA never becomes a public research source.
 - Opting out of future shared learning does not reverse character development already incorporated.
 
-## Research contract
+## Independent research contract
 
-When VANTA requests research, the Research Engine returns structured results:
+The research workspace, not VANTA, requests research. The Research Engine returns structured results:
 
 - question and scope;
 - source records with canonical URLs, publisher/author, publication date and retrieval timestamp;
@@ -35,7 +35,7 @@ When VANTA requests research, the Research Engine returns structured results:
 - confidence and limitations;
 - unresolved gaps and recommended next steps.
 
-VANTA may explain these results but cannot change their editorial status. Evidence status is determined by the research and editorial workflow, not by conversational tone or model confidence.
+Research results are rendered and reviewed inside the research workspace. VANTA's personality, private memory, mood, and shared character development cannot change evidence status or editorial decisions.
 
 ## Safety and integrity
 
