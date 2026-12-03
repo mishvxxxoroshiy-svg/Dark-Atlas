@@ -13,8 +13,8 @@ PostgreSQL is the system of record. Object storage is reserved for large media a
 | Accounts | accounts, account_roles, auth_identities, password_credentials | One account can have several explicitly linked sign-in methods |
 | Sessions | auth_sessions, auth_transactions | Opaque, revocable, hashed server-side session tokens |
 | Registration abuse controls | registration_verifications, audit_events | Single-use challenge verification and auditable actions |
-| Investigations | investigations, research_claims, hypotheses, hypothesis_revisions, contradictions | Editorial evidence and hypotheses remain distinct |
-| Sources | source_records, source_snapshots, claim_source_assessments, evidence_items | Source ≠ evidence ≠ claim |
+| Investigations | investigations, investigation_revisions, research_claims, hypotheses, hypothesis_revisions, contradictions | Editorial evidence and hypotheses remain distinct; prior investigation snapshots are retained |
+| Sources | source_records, source_snapshots, claim_source_assessments, claim_source_assessment_history, evidence_items, claim_evidence_links | Source ≠ evidence ≠ claim; prior assessments remain auditable |
 | Knowledge graph | graph_entities, graph_relationships, investigation_entities | Relationships retain provenance and confidence |
 | Community | community_branches, community_posts, community_reactions, moderation_reports | User theories remain attributed and never become editorial facts by popularity |
 | VANTA private | vanta_conversations, vanta_messages, vanta_private_memories, vanta_learning_consents | Strictly account-owned and row-level protected |
