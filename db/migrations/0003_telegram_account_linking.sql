@@ -38,7 +38,7 @@ CREATE FUNCTION consume_telegram_link_challenge(
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = public
-AS $
+AS $$
 DECLARE
   v_challenge_id uuid;
   v_account_id uuid;
@@ -89,7 +89,7 @@ BEGIN
 
   RETURN v_account_id;
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION consume_telegram_link_challenge(bytea, text) FROM PUBLIC;
 
