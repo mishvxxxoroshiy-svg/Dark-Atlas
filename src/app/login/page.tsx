@@ -26,6 +26,11 @@ export default function LoginPage() {
       en: "Wrong login or password",
       kk: "Логин немесе құпиясөз қате",
     },
+    "captcha-required": {
+      ru: "Не удалось подтвердить проверку. Повторите CAPTCHA или попробуйте позже.",
+      en: "Verification failed. Please retry the CAPTCHA or try again later.",
+      kk: "Тексеруден өту мүмкін болмады. CAPTCHA-ны қайталаңыз немесе кейінірек көріңіз.",
+    },
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -40,9 +45,7 @@ export default function LoginPage() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setError(data?.error === "captcha-required"
-          ? "Не удалось подтвердить проверку. Повторите CAPTCHA или попробуйте позже."
-          : errors[data?.error]?.[locale] ?? t.error);
+        setError(errors[data?.error]?.[locale] ?? t.error);
         return;
       }
       router.push("/profile");
@@ -101,7 +104,7 @@ export default function LoginPage() {
             </p>
           )}
 
-          {mode === "register" && <TurnstileCaptcha onToken={handleCaptchaToken} />}
+          {mode === "register" && <TurnstileCaptcha onToken={handleCaptchaToken} locale={locale} />}
 
           <button
             type="submit"
