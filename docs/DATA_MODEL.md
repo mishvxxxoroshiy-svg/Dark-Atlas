@@ -12,7 +12,7 @@ PostgreSQL is the system of record. Object storage is reserved for large media a
 |---|---|---|
 | Accounts | accounts, account_roles, auth_identities, password_credentials | One account can have several explicitly linked sign-in methods |
 | Sessions | auth_sessions, auth_transactions | Opaque, revocable, hashed server-side session tokens |
-| Registration abuse controls | registration_verifications, audit_events | Single-use challenge verification and auditable actions |
+| Registration abuse controls | registration_verifications, rate_limit_counters, audit_events | Single-use challenge verification, distributed throttles and auditable actions |
 | Investigations | investigations, investigation_revisions, research_claims, research_claim_revisions, hypotheses, hypothesis_revisions, contradictions | Editorial evidence and hypotheses remain distinct; prior investigation snapshots are retained |
 | Sources | source_records, source_snapshots, claim_source_assessments, claim_source_assessment_history, evidence_items, claim_evidence_links | Source ≠ evidence ≠ claim; prior assessments remain auditable |
 | Knowledge graph | graph_entities, graph_relationships, investigation_entities | Relationships retain provenance and confidence |
