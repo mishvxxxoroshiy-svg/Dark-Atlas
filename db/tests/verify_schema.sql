@@ -13,12 +13,21 @@ DECLARE
   v_claim_revision_count integer;
   v_revision_count integer;
   v_protected_count integer;
+  v_member_role_count integer;
   v_linked_account_id uuid;
   v_rate_allowed boolean;
 BEGIN
   INSERT INTO accounts (display_name)
   VALUES ('DARK ATLAS CI fixture')
   RETURNING id INTO v_account_id;
+
+  SELECT count(*) INTO v_member_role_count
+  FROM account_roles
+  WHERE account_id = v_account_id AND role = 'member';
+
+  IF v_member_role_count <> 1 THEN
+    RAISE EXCEPTION 'New accounts must receive exactly one member role';
+  END IF;
 
   INSERT INTO investigations (slug, title, summary, created_by)
   VALUES ('ci-schema-smoke', '{"ru":"CI test","en":"CI test"}', '{}', v_account_id)
