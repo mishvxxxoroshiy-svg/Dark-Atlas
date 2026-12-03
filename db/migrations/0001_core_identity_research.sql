@@ -29,7 +29,7 @@ CREATE TABLE account_roles (
 );
 CREATE INDEX account_roles_role_idx ON account_roles(role);
 
-CREATE FUNCTION assign_default_member_role() RETURNS trigger LANGUAGE plpgsql AS $
+CREATE FUNCTION assign_default_member_role() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   INSERT INTO account_roles (account_id, role) VALUES (NEW.id, 'member');
   RETURN NEW;
