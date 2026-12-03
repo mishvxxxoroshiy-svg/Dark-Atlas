@@ -6,6 +6,8 @@ This roadmap tracks implementation state, not aspirations. A task is marked comp
 
 - [x] PostgreSQL domain schema for accounts, identities, sessions, research, evidence, sources, hypotheses, graph, community and VANTA.
 - [x] Explicit separation of shared persona/knowledge from per-account VANTA conversations and encrypted-memory payloads.
+- [x] Global VANTA character-state table and append-only development history foundation.
+- [x] Owner-scoped, expiring encrypted contribution-candidate and restricted audit-link tables; shared VANTA knowledge has no contributor or raw-transcript columns.
 - [x] Database row-level security policies for private sessions, VANTA data, Telegram link challenges and private community branches.
 - [x] Immutable claim/source assessment history and investigation/claim revision records.
 - [x] Atomic single-use Telegram bot account-link challenge function.
