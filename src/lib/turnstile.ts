@@ -33,6 +33,10 @@ export async function verifyRegistrationCaptcha(
     return { ok: true, mode: "development" };
   }
   if (!secret) return { ok: false, reason: "not-configured" };
+  const hostAllowlist = allowedHostnames();
+  if (process.env.NODE_ENV === "production" && hostAllowlist.length === 0) {
+    return { ok: false, reason: "not-configured" };
+  }
   if (!token || token.length > MAX_TOKEN_LENGTH) {
     return { ok: false, reason: "missing-token" };
   }
@@ -63,7 +67,6 @@ export async function verifyRegistrationCaptcha(
     return { ok: false, reason: "invalid-token" };
   }
 
-  const hostAllowlist = allowedHostnames();
   if (hostAllowlist.length > 0) {
     const hostname = result.hostname?.toLowerCase();
     if (!hostname || !hostAllowlist.includes(hostname)) {
