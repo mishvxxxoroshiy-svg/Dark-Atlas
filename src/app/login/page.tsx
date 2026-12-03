@@ -101,6 +101,8 @@ export default function LoginPage() {
             </p>
           )}
 
+          {mode === "register" && <TurnstileCaptcha onToken={handleCaptchaToken} />}
+
           <button
             type="submit"
             disabled={busy || (mode === "register" && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !captchaToken)}
