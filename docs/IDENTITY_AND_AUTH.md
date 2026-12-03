@@ -74,3 +74,16 @@ All credentials are server-side environment variables. Use distinct credentials 
 - Apple: Services ID, Team ID, Key ID, private key, registered domain and return URL.
 
 No provider should appear as an enabled login button until its server-side configuration and callback validation are deployed and tested. Missing credentials are a disabled capability, not a fake demo login.
+
+
+## Telegram bot and website account linking
+
+Telegram OIDC sign-in on the website identifies the same Telegram subject used by the bot. For users who first registered through another provider, the website can offer an explicit **Connect VANTA in Telegram** action:
+
+1. An authenticated website session requests a link challenge.
+2. The server generates a high-entropy one-time token, stores only its digest in \`telegram_link_challenges\`, and gives the raw token to the user in a Telegram deep link.
+3. The bot receives \`/start link_<token>\` and sends the token plus the Telegram sender's immutable numeric user ID to the backend over an authenticated bot-to-server channel.
+4. The backend atomically consumes the unexpired challenge and links that Telegram subject to the requesting account. If the subject already belongs to another account, the operation is rejected and audited.
+5. The raw token is never logged or persisted. Challenges expire quickly and cannot be replayed.
+
+This link is not a second account system: it binds the bot conversation to the same DARK ATLAS account and therefore to the same private VANTA memory. A user can revoke the bot connection from account settings. Telegram OIDC and bot-link flows must converge on one canonical provider subject.
