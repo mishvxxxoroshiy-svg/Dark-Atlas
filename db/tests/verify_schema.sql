@@ -87,12 +87,12 @@ BEGIN
     AND c.relname IN (
       'auth_sessions', 'vanta_conversations', 'vanta_messages',
       'vanta_private_memories', 'vanta_learning_consents',
-      'community_branches', 'community_posts'
+      'community_branches', 'community_posts', 'telegram_link_challenges'
     )
     AND c.relrowsecurity;
 
-  IF v_protected_count <> 7 THEN
-    RAISE EXCEPTION 'Expected seven RLS-protected tables, got %', v_protected_count;
+  IF v_protected_count <> 8 THEN
+    RAISE EXCEPTION 'Expected eight RLS-protected tables, got %', v_protected_count;
   END IF;
 END;
 $$;
