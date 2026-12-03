@@ -21,8 +21,8 @@ BEGIN
   VALUES ('ci-schema-smoke', '{"ru":"CI test","en":"CI test"}', '{}', v_account_id)
   RETURNING id INTO v_investigation_id;
 
-  INSERT INTO research_claims (v_investigation_id, statement, created_by)
-  VALUES (v_investigation_id, '{"ru":"Test claim","en":"Test claim"}', v_account_id)
+  INSERT INTO research_claims (investigation_id, statement, created_by)
+  VALUES (investigation_id, '{"ru":"Test claim","en":"Test claim"}', v_account_id)
   RETURNING id INTO v_claim_id;
 
   INSERT INTO source_records (canonical_url, title)
@@ -30,20 +30,20 @@ BEGIN
   RETURNING id INTO v_source_id;
 
   INSERT INTO evidence_items (
-    v_investigation_id, v_source_id, evidence_type, description, created_by
+    investigation_id, source_id, evidence_type, description, created_by
   )
   VALUES (
-    v_investigation_id, v_source_id, 'document', '{"ru":"Test evidence"}', v_account_id
+    investigation_id, source_id, 'document', '{"ru":"Test evidence"}', v_account_id
   )
   RETURNING id INTO v_evidence_id;
 
-  INSERT INTO claim_evidence_links (v_claim_id, v_evidence_id, relationship, created_by)
-  VALUES (v_claim_id, v_evidence_id, 'supports', v_account_id);
+  INSERT INTO claim_evidence_links (claim_id, evidence_id, relationship, created_by)
+  VALUES (claim_id, evidence_id, 'supports', v_account_id);
 
   INSERT INTO claim_source_assessments (
-    v_claim_id, v_source_id, stance, assessment, rationale, assessed_by
+    claim_id, source_id, stance, assessment, rationale, assessed_by
   )
-  VALUES (v_claim_id, v_source_id, 'supports', 'machine_suggested', 'Initial review', v_account_id)
+  VALUES (claim_id, source_id, 'supports', 'machine_suggested', 'Initial review', v_account_id)
   RETURNING id INTO v_assessment_id;
 
   UPDATE claim_source_assessments
@@ -52,8 +52,8 @@ BEGIN
   WHERE id = v_assessment_id;
 
   SELECT count(*) INTO v_history_count
-  FROM claim_source_assessment_history
-  WHERE v_assessment_id = v_assessment_id;
+  FROM claim_source_assessment_history h
+  WHERE h.assessment_id = v_assessment_id;
 
   IF v_history_count <> 1 THEN
     RAISE EXCEPTION 'Expected one immutable assessment history row, got %', v_history_count;
@@ -64,8 +64,8 @@ BEGIN
   WHERE id = v_investigation_id;
 
   SELECT count(*) INTO v_revision_count
-  FROM investigation_revisions
-  WHERE v_investigation_id = v_investigation_id;
+  FROM investigation_revisions r
+  WHERE r.investigation_id = v_investigation_id;
 
   IF v_revision_count <> 1 THEN
     RAISE EXCEPTION 'Expected one investigation revision snapshot, got %', v_revision_count;
