@@ -72,3 +72,11 @@ Copy `.env.example` to `.env.local` and configure server-only credentials before
 ## Source recovery
 
 The initial codebase was recovered from the `dev` branch of `Dark-atlas-v2.0` and imported into the canonical `Dark-Atlas` repository. The source repository is retained temporarily as a recovery point until the imported project has passed build, security and functional verification.
+
+## Project engineering docs
+
+- [Execution roadmap](docs/ROADMAP.md)
+- [Data model](docs/DATA_MODEL.md)
+- [Identity and authentication](docs/IDENTITY_AND_AUTH.md)
+- [CAPTCHA and abuse controls](docs/CAPTCHA_AND_ABUSE.md)
+- [Security audit](docs/SECURITY_AUDIT.md)
