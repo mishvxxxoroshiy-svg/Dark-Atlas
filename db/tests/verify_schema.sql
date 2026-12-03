@@ -12,6 +12,7 @@ DECLARE
   v_history_count integer;
   v_revision_count integer;
   v_protected_count integer;
+  v_linked_account_id uuid;
 BEGIN
   INSERT INTO accounts (display_name)
   VALUES ('DARK ATLAS CI fixture')
@@ -78,6 +79,25 @@ BEGIN
 
   IF v_revision_count <> 1 THEN
     RAISE EXCEPTION 'Expected one investigation revision snapshot, got %', v_revision_count;
+  END IF;
+
+  INSERT INTO telegram_link_challenges (account_id, token_hash, expires_at)
+  VALUES (v_account_id, digest('ci-telegram-link-token', 'sha256'), now() + interval '5 minutes');
+
+  SELECT consume_telegram_link_challenge(
+    digest('ci-telegram-link-token', 'sha256'), '987654321'
+  ) INTO v_linked_account_id;
+
+  IF v_linked_account_id IS DISTINCT FROM v_account_id THEN
+    RAISE EXCEPTION 'Telegram challenge did not bind to the expected account';
+  END IF;
+
+  SELECT consume_telegram_link_challenge(
+    digest('ci-telegram-link-token', 'sha256'), '987654321'
+  ) INTO v_linked_account_id;
+
+  IF v_linked_account_id IS NOT NULL THEN
+    RAISE EXCEPTION 'Telegram challenge was replayable';
   END IF;
 
   SELECT count(*) INTO v_protected_count
