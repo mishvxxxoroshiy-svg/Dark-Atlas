@@ -29,6 +29,17 @@ CREATE TABLE account_roles (
 );
 CREATE INDEX account_roles_role_idx ON account_roles(role);
 
+CREATE FUNCTION assign_default_member_role() RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+  INSERT INTO account_roles (account_id, role) VALUES (NEW.id, 'member');
+  RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER accounts_default_member_role
+  AFTER INSERT ON accounts
+  FOR EACH ROW EXECUTE FUNCTION assign_default_member_role();
+
 CREATE TABLE auth_identities (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
