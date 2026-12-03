@@ -46,6 +46,7 @@ jobs:
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0001_core_identity_research.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0002_review_history_and_community_rls.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0003_telegram_account_linking.sql
+          PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0004_claim_revision_history.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/tests/verify_schema.sql
       - name: Lint
         run: bun run lint
