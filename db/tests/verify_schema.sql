@@ -22,7 +22,7 @@ BEGIN
   RETURNING id INTO v_investigation_id;
 
   INSERT INTO research_claims (investigation_id, statement, created_by)
-  VALUES (investigation_id, '{"ru":"Test claim","en":"Test claim"}', v_account_id)
+  VALUES (v_investigation_id, '{"ru":"Test claim","en":"Test claim"}', v_account_id)
   RETURNING id INTO v_claim_id;
 
   INSERT INTO source_records (canonical_url, title)
@@ -33,17 +33,17 @@ BEGIN
     investigation_id, source_id, evidence_type, description, created_by
   )
   VALUES (
-    investigation_id, source_id, 'document', '{"ru":"Test evidence"}', v_account_id
+    v_investigation_id, v_source_id, 'document', '{"ru":"Test evidence"}', v_account_id
   )
   RETURNING id INTO v_evidence_id;
 
   INSERT INTO claim_evidence_links (claim_id, evidence_id, relationship, created_by)
-  VALUES (claim_id, evidence_id, 'supports', v_account_id);
+  VALUES (v_claim_id, v_evidence_id, 'supports', v_account_id);
 
   INSERT INTO claim_source_assessments (
     claim_id, source_id, stance, assessment, rationale, assessed_by
   )
-  VALUES (claim_id, source_id, 'supports', 'machine_suggested', 'Initial review', v_account_id)
+  VALUES (v_claim_id, v_source_id, 'supports', 'machine_suggested', 'Initial review', v_account_id)
   RETURNING id INTO v_assessment_id;
 
   UPDATE claim_source_assessments
