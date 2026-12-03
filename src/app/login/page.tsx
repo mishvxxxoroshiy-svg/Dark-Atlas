@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
+import { TurnstileCaptcha } from "@/components/turnstile-captcha";
 import { useRouter } from "next/navigation";
 import { useLocale } from "@/lib/locale-context";
 import { dict } from "@/lib/i18n";
@@ -15,6 +16,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState("");
+  const handleCaptchaToken = useCallback((token: string) => setCaptchaToken(token), []);
 
   const errors: Record<string, Record<Locale, string>> = {
     "username-taken": { ru: "Имя уже занято", en: "Username taken", kk: "Атау алынған" },
@@ -33,11 +36,13 @@ export default function LoginPage() {
       const res = await fetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify(mode === "register" ? { username, password, captchaToken } : { username, password }),
       });
       if (!res.ok) {
         const data = await res.json().catch(() => null);
-        setError(errors[data?.error]?.[locale] ?? t.error);
+        setError(data?.error === "captcha-required"
+          ? "Не удалось подтвердить проверку. Повторите CAPTCHA или попробуйте позже."
+          : errors[data?.error]?.[locale] ?? t.error);
         return;
       }
       router.push("/profile");
@@ -98,7 +103,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || (mode === "register" && Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) && !captchaToken)}
             className="h-10 w-full border border-primary/50 bg-primary/15 font-mono text-xs uppercase tracking-[0.2em] text-foreground transition-colors hover:bg-primary/25 disabled:opacity-50"
           >
             {busy ? t.loading : mode === "login" ? t.signIn : t.signUp}
