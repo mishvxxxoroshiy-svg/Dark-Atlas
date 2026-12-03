@@ -2,16 +2,17 @@ import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { registerUser, setSessionCookie } from "@/lib/auth";
 import { verifyRegistrationCaptcha } from "@/lib/turnstile";
+import { readJsonBody } from "@/lib/request";
 
 const MAX_BODY_BYTES = 8 * 1024;
 
 export async function POST(request: Request) {
-  const contentLength = Number(request.headers.get("content-length") ?? 0);
-  if (contentLength > MAX_BODY_BYTES) {
-    return NextResponse.json({ error: "payload-too-large" }, { status: 413 });
+  const parsed = await readJsonBody(request, MAX_BODY_BYTES);
+  if (!parsed.ok) {
+    const status = parsed.reason === "too-large" ? 413 : 400;
+    return NextResponse.json({ error: parsed.reason }, { status });
   }
-
-  const body = await request.json().catch(() => null);
+  const body = parsed.value;
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ error: "bad-request" }, { status: 400 });
   }
