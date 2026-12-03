@@ -31,7 +31,7 @@ The map, articles, investigations, categories, and graph seed data are currently
 | `contentStatus[slug]` | `editorial_content_status` | Key by content type + stable slug; default published state may be omitted |
 | `aiLog[]` | `ai_operation_logs` | Keep operational metadata only; never add prompts or user conversation text |
 
-The current relational schema does not yet have all compatibility columns/tables needed for this exact mapping. Add them in a new forward-only migration before writing the importer. In particular, preserve branch category and pinned state, provide stable legacy ID mappings, and create editorial status and AI operation log tables.
+The required compatibility structures are now present in migration `0007_json_import_compatibility.sql`: branch category/pinned fields, stable legacy ID mappings, editorial content status, and AI operation logs. The importer itself is still not implemented.
 
 ## ID and role compatibility
 
