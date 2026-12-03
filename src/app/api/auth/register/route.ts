@@ -17,9 +17,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "bad-request" }, { status: 400 });
   }
 
-  const username = typeof body.username === "string" ? body.username : "";
-  const password = typeof body.password === "string" ? body.password : "";
-  const captchaToken = typeof body.captchaToken === "string" ? body.captchaToken : "";
+  const data = body as Record<string, unknown>;
+  const username = typeof data.username === "string" ? data.username : "";
+  const password = typeof data.password === "string" ? data.password : "";
+  const captchaToken = typeof data.captchaToken === "string" ? data.captchaToken : "";
 
   const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
   const remoteIp = request.headers.get("cf-connecting-ip") ?? forwarded;
