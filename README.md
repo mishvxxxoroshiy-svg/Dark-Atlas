@@ -75,6 +75,10 @@ The initial codebase was recovered from the `dev` branch of `Dark-atlas-v2.0` an
 
 ## Project engineering docs
 
+- [Repository consolidation and service boundaries](docs/REPOSITORY_CONSOLIDATION.md)
+- [VANTA website presence checkpoint](docs/VANTA_WEBSITE_PRESENCE.md)
+- [VANTA service documentation snapshot](docs/vanta-service/README.md)
+
 - [Execution roadmap](docs/ROADMAP.md)
 - [Data model](docs/DATA_MODEL.md)
 - [Identity and authentication](docs/IDENTITY_AND_AUTH.md)
