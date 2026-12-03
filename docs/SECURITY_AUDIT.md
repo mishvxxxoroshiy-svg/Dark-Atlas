@@ -8,7 +8,7 @@ This audit reflects a source review of the recovered `dev` code and the first ha
 
 `src/lib/store.ts` reads and writes `data/db.json` through Node filesystem APIs and a process-local cache. This is not safe for horizontally scaled, serverless or ephemeral hosting. Concurrent writes can overwrite one another; data may disappear on redeploy or instance replacement.
 
-**Required:** migrate users, sessions, forum records, publication status and AI audit events to a transactional persistent database. Add schema migrations, constraints, indexes and backup/restore tests.
+**Foundation added:** PostgreSQL migrations now define the target domain, indexes, constraints, private-data RLS and CI migration tests. **Still required:** provision production PostgreSQL, add the runtime adapter/repository layer, backfill users and forum records, switch every route off JSON storage, and test backup/restore and multi-instance behavior.
 
 ### 2. Request throttling — open blocker
 
@@ -41,7 +41,7 @@ Production no longer silently falls back to a hard-coded signing secret. Session
 ## Additional hardening still required
 
 - Add CSRF/origin checks for state-changing routes where appropriate.
-- Validate all request bodies with schemas and reject oversized or malformed payloads.
+- Add schema-based validation for every remaining API body; login, registration and AI ask now have bounded streaming JSON parsing.
 - Add account lockout/backoff and security event logging.
 - Review session expiry, revocation and rotation strategy.
 - Ensure admin and moderator operations are authorized server-side on every endpoint.
@@ -62,3 +62,11 @@ Production no longer silently falls back to a hard-coded signing secret. Session
 Registration now includes a branded Turnstile widget and server-side Siteverify validation. Production fails closed unless the server secret and explicit allowed-hostname list are configured. The server checks the successful verification result, the `register` action and hostname. Local development may run without external CAPTCHA credentials; this bypass is disabled in production.
 
 This is not yet a distributed abuse-control system. Shared rate limits, monitoring and provider spend ceilings remain release blockers. See `docs/CAPTCHA_AND_ABUSE.md`.
+
+### Federated identity — not yet live
+
+The account schema and protocol design cover Telegram OIDC, Google OIDC, Yandex ID OAuth and Sign in with Apple. The providers are not yet active: the application still needs a database-backed identity/session service, provider callback handlers, cryptographic token verification, deployment credentials and end-to-end tests. Do not expose provider buttons as working until those gates pass.
+
+### Database privacy checks
+
+PostgreSQL CI now applies the migrations and runs an isolation test using a non-owner, non-BYPASSRLS runtime role. The test verifies that one account cannot read another account's VANTA conversations or private memories and cannot insert into another account's private memory scope. Production still needs a separately provisioned least-privilege runtime role and the application must set account context only from a verified server session.
