@@ -1,4 +1,4 @@
-import { createHash, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const MAX_TOKEN_LENGTH = 2048;
@@ -71,8 +71,5 @@ export async function verifyRegistrationCaptcha(
     }
   }
 
-  // Keep a digest utility available for a future persistent one-time verification ledger.
-  // Turnstile itself also enforces token expiry and single redemption.
-  createHash("sha256").update(token).digest();
   return { ok: true, mode: "turnstile" };
 }
