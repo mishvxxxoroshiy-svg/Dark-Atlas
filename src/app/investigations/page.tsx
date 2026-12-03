@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CATEGORIES, CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
+import { CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
 import { INVESTIGATIONS } from "@/lib/investigations";
 import { dict, normalizeLocale } from "@/lib/i18n";
 import { pick } from "@/lib/types";

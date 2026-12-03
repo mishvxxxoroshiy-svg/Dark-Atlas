@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { dict, normalizeLocale } from "@/lib/i18n";
-import { pick } from "@/lib/types";
 import { cookies } from "next/headers";
 import { SourcesExplorer } from "./sources-explorer";
 import { EXTERNAL_APIS } from "@/lib/external-apis";
