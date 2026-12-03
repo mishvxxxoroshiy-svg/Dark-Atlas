@@ -5,7 +5,7 @@ BEGIN;
 CREATE TABLE telegram_link_challenges (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-  token_hash bytea NOT NULL UNIQUE,
+  token_hash bytea NOT NULL UNIQUE CHECK (octet_length(token_hash) = 32),
   created_at timestamptz NOT NULL DEFAULT now(),
   expires_at timestamptz NOT NULL,
   consumed_at timestamptz,
