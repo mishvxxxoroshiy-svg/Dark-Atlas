@@ -49,8 +49,10 @@ jobs:
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0004_claim_revision_history.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0005_distributed_rate_limits.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0006_vanta_shared_character_evolution.sql
+          PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/migrations/0007_json_import_compatibility.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/tests/verify_schema.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/tests/verify_vanta_shared_character.sql
+          PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -f db/tests/verify_json_import_compatibility.sql
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -c "CREATE ROLE atlas_runtime NOLOGIN NOSUPERUSER NOBYPASSRLS"
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -c "GRANT USAGE ON SCHEMA public TO atlas_runtime"
           PGPASSWORD=atlas-ci-password psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U atlas -d dark_atlas_ci -c "GRANT SELECT, INSERT, UPDATE, DELETE ON auth_sessions, vanta_conversations, vanta_messages, vanta_private_memories, vanta_learning_consents, vanta_contribution_candidates, vanta_contribution_audit_links, community_branches, community_posts, telegram_link_challenges TO atlas_runtime"
