@@ -22,8 +22,8 @@ export async function POST(request: Request) {
   const password = typeof data.password === "string" ? data.password : "";
   const captchaToken = typeof data.captchaToken === "string" ? data.captchaToken : "";
 
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  const remoteIp = request.headers.get("cf-connecting-ip") ?? forwarded;
+  // Only trust the edge-provided address; arbitrary X-Forwarded-For values are client-spoofable.
+  const remoteIp = request.headers.get("cf-connecting-ip") ?? undefined;
   const captcha = await verifyRegistrationCaptcha(captchaToken, remoteIp);
   if (!captcha.ok) {
     const status = captcha.reason === "not-configured" || captcha.reason === "verification-unavailable" ? 503 : 400;
