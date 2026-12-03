@@ -24,7 +24,7 @@ export async function SiteHeader() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[hsl(224_24%_4%_/_0.88)] shadow-[0_10px_40px_hsl(225_50%_2%_/_0.22)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[hsl(224_24%_4%_/_0.76)]">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[hsl(222_23%_5%_/_0.9)] shadow-[0_10px_40px_hsl(225_50%_2%_/_0.22)] backdrop-blur-2xl supports-[backdrop-filter]:bg-[hsl(224_24%_4%_/_0.76)]">
       <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center gap-3 px-4 sm:px-6">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="DARK ATLAS">
           <span className="relative flex h-9 w-9 items-center justify-center rounded-sm border border-primary/45 bg-gradient-to-br from-primary/20 to-sky-300/[0.06] text-primary shadow-[0_0_24px_hsl(350_70%_45%_/_0.12)] transition-colors group-hover:border-primary/75 group-hover:bg-primary/20">
@@ -40,12 +40,12 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="ml-5 hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 lg:flex" aria-label="Основная навигация">
+        <nav className="ml-5 hidden items-center gap-1 rounded-sm border border-white/[0.07] bg-black/20 p-1 lg:flex" aria-label="Основная навигация">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
+              className="rounded-sm px-3 py-2 font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:bg-white/[0.06] hover:text-foreground"
             >
               {link.label}
             </Link>
@@ -58,7 +58,7 @@ export async function SiteHeader() {
           <MobileNav links={links} />
         </div>
       </div>
-      <div className="h-px bg-gradient-to-r from-transparent via-primary/50 to-sky-300/25 to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-sky-200/40 to-primary/30 to-transparent" />
     </header>
   );
 }
