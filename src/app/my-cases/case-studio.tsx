@@ -222,7 +222,7 @@ export function CaseStudio() {
           <div className="p-5 sm:p-7">
             {tab === "overview" && <div>
               <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                {[[t.facts, "06", FileSearch], [t.evidence, "03", Archive], [t.hypotheses, "02", GitBranch], [t.sources, "04", BookOpen]].map(([label, value, Icon]) => <div key={String(label)} className="border border-border/60 bg-background/50 p-4"><div className="flex items-center justify-between text-muted-foreground"><span className="font-mono text-[9px] uppercase tracking-[0.12em]">{String(label)}</span><Fingerprint className="h-3.5 w-3.5" /></div><div className="mt-3 font-display text-2xl">{String(value)}</div></div>)}
+                {[{ label: t.facts, value: "06", Icon: FileSearch }, { label: t.evidence, value: "03", Icon: Archive }, { label: t.hypotheses, value: "02", Icon: GitBranch }, { label: t.sources, value: "04", Icon: BookOpen }].map(({ label, value, Icon }) => <div key={label} className="border border-border/60 bg-background/50 p-4"><div className="flex items-center justify-between text-muted-foreground"><span className="font-mono text-[9px] uppercase tracking-[0.12em]">{label}</span><Icon className="h-3.5 w-3.5" /></div><div className="mt-3 font-display text-2xl">{value}</div></div>)}
               </div>
               <div className="mt-6 grid gap-4 md:grid-cols-2">
                 <div className="border border-border/60 p-4"><h3 className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">{t.timeline}</h3><p className="mt-3 text-xs leading-6 text-muted-foreground">{t.timelineText}</p></div>
