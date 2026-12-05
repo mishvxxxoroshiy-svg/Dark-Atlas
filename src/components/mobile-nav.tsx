@@ -43,10 +43,26 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             onClick={() => setOpen(false)}
           />
           <nav
-            aria-label="Additional navigation"
+            aria-label={navigationLabel}
             className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] rounded-xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
           >
-            <div className="grid grid-cols-2 gap-1">
+            <div className="flex items-center justify-between border-b border-border/70 px-2 pb-2">
+              <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">{locale === "en" ? "Language" : locale === "kk" ? "Тіл" : "Язык"}</span>
+              <div className="flex items-center gap-1" role="group" aria-label={locale === "en" ? "Language" : locale === "kk" ? "Тіл" : "Язык"}>
+                {LOCALES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setLocale(item.id)}
+                    aria-pressed={locale === item.id}
+                    className={`min-h-9 min-w-10 border px-2 font-mono text-[10px] tracking-[0.12em] transition-colors ${locale === item.id ? "border-primary/40 bg-primary/15 text-foreground" : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground"}`}
+                  >
+                    {item.short}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-1">
               {secondaryLinks.map((link) => {
                 const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
@@ -91,11 +107,11 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
-            aria-label={open ? "Close menu" : "More navigation"}
+            aria-label={open ? closeLabel : moreLabel}
             className={`flex flex-col items-center justify-center gap-1 text-[9px] transition-colors ${open ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
           >
             {open ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
-            <span>More</span>
+            <span>{open ? closeLabel : moreLabel}</span>
           </button>
         </div>
       </nav>
