@@ -12,6 +12,7 @@ export const ARTICLES: Article[] = [
     category: "human-mind",
     date: "2024-11-02",
     readMinutes: 9,
+    coverImage: { src: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1800&q=85", alt: { ru: "Рабочие записи и документы исследователя", en: "Research notes and source documents" }, credit: "Иллюстративное фото · Unsplash" },
     tags: ["методология", "источники", "скепсис"],
     title: {
       ru: "Как проверять историческое утверждение: протокол из шести шагов",
@@ -71,6 +72,7 @@ export const ARTICLES: Article[] = [
     category: "unknown",
     date: "2024-11-16",
     readMinutes: 11,
+    coverImage: { src: "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1800&q=85", alt: { ru: "Густой сибирский лес", en: "Dense Siberian forest" }, credit: "Иллюстративное фото · Unsplash" },
     tags: ["Тунгуска", "астроблемы", "научный метод"],
     title: {
       ru: "Тунгуска: столетие гипотез без кратера",
@@ -130,6 +132,7 @@ export const ARTICLES: Article[] = [
     category: "human-mind",
     date: "2024-12-01",
     readMinutes: 8,
+    coverImage: { src: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1800&q=85", alt: { ru: "Архивные стеллажи с документами", en: "Archive shelves with historical records" }, credit: "Иллюстративное фото · Unsplash" },
     tags: ["психология", "культив", "Джонстаун"],
     title: {
       ru: "Анатомия контроля информации: что общего у культов и замкнутых групп",
@@ -182,6 +185,7 @@ export const ARTICLES: Article[] = [
     category: "dark-history",
     date: "2024-12-14",
     readMinutes: 10,
+    coverImage: { src: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85", alt: { ru: "Широкий степной пейзаж", en: "Wide open steppe landscape" }, credit: "Иллюстративное фото · Unsplash" },
     tags: ["Казахстан", "архивы", "историография"],
     title: {
       ru: "Архивы Степи: как реконструируют демографию кочевых обществ",
