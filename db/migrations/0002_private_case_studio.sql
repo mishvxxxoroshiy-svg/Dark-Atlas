@@ -50,7 +50,7 @@ CREATE TABLE private_case_timeline (
   date_precision text NOT NULL DEFAULT 'unknown'
     CHECK (date_precision IN ('exact','day','month','year','approximate','unknown')),
   entry_ciphertext bytea NOT NULL,
-  source_reference text,
+  source_reference_ciphertext bytea,
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX private_case_timeline_case_time_idx
@@ -80,7 +80,7 @@ CREATE TABLE private_case_sources (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   case_id uuid NOT NULL REFERENCES private_cases(id) ON DELETE CASCADE,
   owner_account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-  canonical_url text,
+  canonical_url_ciphertext bytea,
   source_title_ciphertext bytea,
   source_type text NOT NULL CHECK (source_type IN (
     'official','archive','media','book','dataset','interview','user_supplied','other'
@@ -88,7 +88,7 @@ CREATE TABLE private_case_sources (
   note_ciphertext bytea,
   retrieved_at timestamptz,
   created_at timestamptz NOT NULL DEFAULT now(),
-  CHECK (canonical_url IS NOT NULL OR source_title_ciphertext IS NOT NULL)
+  CHECK (canonical_url_ciphertext IS NOT NULL OR source_title_ciphertext IS NOT NULL)
 );
 CREATE INDEX private_case_sources_case_idx ON private_case_sources(case_id);
 
@@ -130,6 +130,7 @@ CREATE TABLE private_case_ai_runs (
   provider text NOT NULL,
   model text NOT NULL,
   status text NOT NULL CHECK (status IN ('queued','running','completed','failed','cancelled')),
+  -- IDs/field selectors only: never store prompts, raw case text or personal data here.
   input_manifest jsonb NOT NULL DEFAULT '{}'::jsonb,
   result_ciphertext bytea,
   cost_units numeric(12,4) NOT NULL DEFAULT 0 CHECK (cost_units >= 0),
