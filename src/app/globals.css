@@ -335,8 +335,10 @@
   .vanta-panel { animation: none; }
 }
 @media (max-width: 480px) {
-  .vanta-presence { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); }
-  .vanta-trigger { min-height: 54px; }
+  /* Keep the floating character control clear of the fixed five-item mobile dock. */
+  .vanta-presence { right: max(12px, env(safe-area-inset-right)); bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+  .vanta-trigger { min-height: 52px; gap: 8px; padding-right: 11px; }
+  .vanta-avatar { width: 38px; height: 38px; }
   .vanta-portrait-stage { height: 190px; }
 }
 
