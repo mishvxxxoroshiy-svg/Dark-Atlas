@@ -72,6 +72,23 @@ Provider secrets and redirect URLs are deployment configuration. The schema and 
 - [ ] Data retention, privacy policy, account deletion and export.
 - [ ] Load testing and capacity planning against actual hosting/database limits.
 
+## Phase G — Private Case Studio (commercial core)
+
+- [x] Reconstruct the product brief and document the private-case workflow separately from public editorial investigations.
+- [x] Add a dedicated private-case PostgreSQL schema with owner-scoped row-level security, encrypted sensitive payload fields, evidence metadata, timelines, claims, hypotheses, sources, AI-run metadata and access audit.
+- [x] Add a clearly labelled, fictional-only Case Studio interface preview; real personal-data intake remains disabled.
+- [ ] Provision PostgreSQL and private object storage; apply migrations 0001–0002 in staging.
+- [ ] Implement encryption envelope/key rotation, private file upload/download, malware scanning, retention, export and deletion.
+- [ ] Implement typed private-case repositories and account-isolation integration tests.
+- [ ] Add consent-aware AI sessions, redaction, source retrieval, cost ceilings and auditable research outputs.
+- [ ] Add case collaboration with explicit owner-granted roles and revocation.
+- [ ] Launch private case creation only after the security release gate passes.
+
 ## Current deployment status
 
 The current application still uses the JSON prototype in \`src/lib/store.ts\`. The SQL migrations are validated in CI, but they are not yet applied to a production database and the application does not yet use them. OAuth providers are designed but not yet active. CAPTCHA server verification is implemented, but production registration requires the Turnstile keys and hostname allowlist to be configured.
+
+
+## Historical product constraints
+
+The earliest brief set a zero-tenge starting budget and prohibited paid AI keys, mandatory subscriptions, paid map API keys and hidden charges. No user-approved public subscription prices or paid tier names were recovered from prior discussions. Do not invent a price list or silently enable metered AI. The private Case Studio is the main commercial product hypothesis; monetization design must remain transparent and opt-in.
