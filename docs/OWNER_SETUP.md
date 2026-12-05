@@ -73,7 +73,7 @@ If/when approved:
 3. Enable Sign in with Apple and associate the Services ID with a primary App ID that has the capability enabled.
 4. Register and verify the canonical domain and exact Apple callback URL.
 5. Create a Sign in with Apple private key and download the `.p8` file. Save it securely; Apple only allows the key file to be downloaded once.
-6. Record Services ID, Team ID, Key ID and the full private key in Vercel as sensitive values:
+6. Record Services ID, Team ID, Key ID and the full private key in Cloudflare Worker Secrets:
    - `APPLE_CLIENT_ID`
    - `APPLE_TEAM_ID`
    - `APPLE_KEY_ID`
@@ -123,7 +123,7 @@ Other required server configuration:
 - `DATABASE_URL` — Neon pooled runtime connection string after the database adapter is implemented.
 - `DATABASE_MIGRATION_URL` — separate direct migration connection string, used only by migration automation.
 - `ADMIN_BOOTSTRAP_TOKEN` — one-time first-admin bootstrap secret; remove/rotate after bootstrap.
-- `R2_*` credentials/bindings — only after the private bucket is created and upload code is ready.
+- `CASE_ENCRYPTION_KEY` — only after the encrypted evidence storage implementation is deployed and tested.
 
 ## What the owner should send back
 
@@ -131,8 +131,8 @@ Do not send passwords, bot tokens, client secrets, private keys or screenshots c
 
 For Google, Yandex and Telegram, the owner only needs to report:
 - provider app/bot created;
-- Client ID copied into Vercel;
-- Client Secret/token copied into Vercel;
+- Client ID copied into Cloudflare Worker Secrets;
+- Client Secret/token copied into Cloudflare Worker Secrets;
 - canonical domain and callback URLs saved.
 
 For Apple, simply say whether the paid membership already exists. If not, leave Apple sign-in postponed.
