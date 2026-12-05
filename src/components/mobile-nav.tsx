@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "@/lib/locale-context";
+import { LOCALES } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -21,7 +23,8 @@ const PRIMARY = [
   { href: "/graph", Icon: Network },
 ] as const;
 
-export function MobileNav({ links }: { links: NavLink[] }) {
+export function MobileNav({ links, moreLabel, closeLabel, navigationLabel }: { links: NavLink[]; moreLabel: string; closeLabel: string; navigationLabel: string }) {
+  const { locale, setLocale } = useLocale();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const primaryLinks = PRIMARY.map((item) => ({
@@ -38,7 +41,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
         <>
           <button
             type="button"
-            aria-label="Close navigation"
+            aria-label={closeLabel}
             className="fixed inset-0 z-[60] bg-black/60 backdrop-blur-[2px] lg:hidden"
             onClick={() => setOpen(false)}
           />
@@ -83,7 +86,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
       )}
 
       <nav
-        aria-label="Primary mobile navigation"
+        aria-label={navigationLabel}
         className="fixed inset-x-0 bottom-0 z-[65] border-t border-border/80 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl lg:hidden"
       >
         <div className="mx-auto grid h-14 max-w-xl grid-cols-5">
