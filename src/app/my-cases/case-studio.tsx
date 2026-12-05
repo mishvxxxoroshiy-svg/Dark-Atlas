@@ -163,7 +163,6 @@ export function CaseStudio() {
   const { locale } = useLocale();
   const t = copy[locale] ?? copy.ru;
   const [tab, setTab] = useState<Tab>("overview");
-  const [expanded, setExpanded] = useState(false);
   const tabs: Tab[] = ["overview", "timeline", "evidence", "hypotheses", "sources", "ai"];
   const activeIndex = tabs.indexOf(tab);
 
