@@ -84,6 +84,32 @@ Official guides:
 - https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web
 - https://developer.apple.com/help/account/capabilities/create-a-sign-in-with-apple-private-key/
 
+## Persistent database (Neon Free)
+
+The PostgreSQL runtime is not connected yet. Create the free database project now; do not send its connection strings in ChatGPT.
+
+1. Open [Neon Console](https://console.neon.tech/).
+2. Sign up with GitHub or Google and create a project named DARK ATLAS.
+3. Select the Free plan and a region close to the Cloudflare application region/users (choose the nearest available region; do not upgrade).
+4. Keep the default database name/user, then open the Connect panel.
+5. We will need two connection strings later:
+   - pooled connection string for the web runtime;
+   - direct connection string for migration automation.
+6. Store both privately. Do not paste either string into chat, GitHub issues, source code or screenshots.
+
+Neon Free currently provides a limited allowance (compute, storage and network transfer). If the quota is exhausted, the database can suspend or block writes; the app will be designed to stop safely rather than upgrade automatically.
+
+## Cloudflare application hosting
+
+The current Vercel project is for preview only. Public production hosting is planned for Cloudflare Workers Free because Vercel Hobby is restricted to personal/non-commercial use.
+
+1. Open [Cloudflare Dashboard](https://dash.cloudflare.com/).
+2. Go to Workers & Pages and authorize the GitHub repository when we are ready to create the Worker.
+3. A free `workers.dev` hostname is sufficient for the initial launch; no paid domain is required for that stage.
+4. Do not enable a paid plan or paid add-on. We will use the Free plan and configure hard usage limits before public launch.
+
+R2 is intentionally not required for the first MVP. Initial private evidence files will be encrypted and stored in PostgreSQL under a strict global quota; object storage can be added later only if the owner approves its billing model.
+
 ## Where to add credentials
 
 Production target: Cloudflare Workers. Open Cloudflare Dashboard → Workers & Pages → DARK ATLAS Worker → Settings → Variables and Secrets:
