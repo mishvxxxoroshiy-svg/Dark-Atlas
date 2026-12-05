@@ -29,7 +29,7 @@ The early budget constraint was explicit:
 - No paid API keys, mandatory paid subscriptions, paid map keys or hidden charges.
 - If AI quota is unavailable, the site must continue working without AI.
 
-The private investigation workflow was described as a central high-value module. The proposed case structure included:
+The AI editorial engine was intended to create and improve original research articles using traceable sources and properly licensed media, not merely paste or repackage summaries. Before creating a new public case or research branch, the engine should check semantic similarity against existing investigations and suggest the closest existing dossier when the subject substantially overlaps, reducing duplicate cases. The private investigation workflow was described as a central high-value module. The proposed case structure included:
 - Overview and background.
 - Timeline.
 - Evidence.
@@ -41,7 +41,7 @@ The private investigation workflow was described as a central high-value module.
 
 The research rules were explicit: facts, evidence, hypotheses and interpretations must remain distinct; AI must not turn a hypothesis into a fact. Confidence/status labels range from unverified through documented/disputed to closed/resolved. A user theory or popularity score must never silently change editorial truth status.
 
-The original public journey was: discover a location or topic on the map, open a dossier, inspect evidence and sources, follow the timeline and related connections, then contribute a clearly attributed hypothesis or discussion where permitted.
+The original public journey was: discover a location or topic on the map, open a dossier, inspect evidence and sources, follow the timeline and related connections, then contribute a clearly attributed hypothesis or discussion where permitted. The West Kazakhstan / Uralsk region was selected as the first geographic pilot, with a custom SVG map, region-specific markers and dossier-style information widgets. The atlas was intended to grow from a local pilot into a global research map.
 
 ### 2 December 2026 — consolidation and VANTA
 
@@ -57,7 +57,7 @@ The recovered target navigation is:
 7. Administration.
 8. VANTA.
 
-The site languages are Russian, English and Kazakh (ru/en/kk). The visual direction is Obsidian Black / graphite with burgundy, signal-red and cold-blue accents.
+The site languages are Russian, English and Kazakh (ru/en/kk). The visual direction evolved through graphite/near-black, charcoal and ivory, cold-blue and signal-red accents, restrained burgundy and living typography. The interface should feel atmospheric, strict and interactive rather than like a conventional news portal.
 
 VANTA was defined as a separate, persistent conversational identity. The AI Research Engine handles evidence and research; VANTA is the personality and guide. VANTA's personality or private memories must never change evidence status. Private conversations must not become shared knowledge without explicit consent.
 
@@ -122,7 +122,7 @@ Telegram is also the bridge between the website and VANTA bot. The website and b
 
 ## 5. Monetization — what is and is not confirmed
 
-The user now identifies the private investigation workflow as the main monetizable product direction. The public atlas and archive can act as the free discovery layer; private case capacity, storage, advanced research sessions, collaboration and exports are possible paid value.
+The broader commercial vision also included user accounts, personal cabinets, subscriptions, paid investigations, AI upgrades and a community/forum. The user now identifies the private investigation workflow as the main monetizable product direction. The public atlas and archive can act as the free discovery layer; private case capacity, storage, advanced research sessions, collaboration and exports are possible paid value.
 
 However, the historical context recovered for this brief contains no user-approved tariff names, exact prices, subscription tiers or credit amounts. The original 0 KZT / no hidden charges constraint remains important. The repository therefore documents a free-first monetization proposal in docs/MONETIZATION.md, but does not invent prices or enable billing.
 
