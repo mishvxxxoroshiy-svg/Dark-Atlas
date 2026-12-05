@@ -86,7 +86,7 @@ export function MobileNav({ links, moreLabel, closeLabel, navigationLabel }: { l
       )}
 
       <nav
-        aria-label={navigationLabel}
+        aria-label={locale === "en" ? "Primary mobile navigation" : locale === "kk" ? "Негізгі мобильді навигация" : "Основная мобильная навигация"}
         className="fixed inset-x-0 bottom-0 z-[65] border-t border-border/80 bg-background/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_36px_rgba(0,0,0,0.22)] backdrop-blur-xl lg:hidden"
       >
         <div className="mx-auto grid h-14 max-w-xl grid-cols-5">
