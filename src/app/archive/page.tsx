@@ -3,19 +3,25 @@ import Link from "next/link";
 import { ARTICLES } from "@/lib/articles";
 import { CATEGORIES, CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
 import { dict, normalizeLocale } from "@/lib/i18n";
-import { pick } from "@/lib/types";
+import { pick, type CategoryId } from "@/lib/types";
 import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
   title: "Архив",
 };
 
-export default async function ArchivePage() {
+export default async function ArchivePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const cookieStore = await cookies();
   const locale = normalizeLocale(cookieStore.get("da-locale")?.value);
   const t = dict(locale).ui;
 
-  const sorted = [...ARTICLES].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const params = await searchParams;
+  const selectedCategory = CATEGORIES.some((category) => category.id === params.category)
+    ? (params.category as CategoryId)
+    : null;
+  const sorted = [...ARTICLES]
+    .filter((article) => !selectedCategory || article.category === selectedCategory)
+    .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:py-14">
@@ -83,7 +89,7 @@ export default async function ArchivePage() {
       </div>
 
       <div className="mt-10 border-t border-border/50 pt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground/60">
-        {t.countArticles}: {ARTICLES.length} · {t.categories}: {CATEGORIES.length}
+        {t.countArticles}: {sorted.length} · {t.categories}: {CATEGORIES.length}
       </div>
     </div>
   );
