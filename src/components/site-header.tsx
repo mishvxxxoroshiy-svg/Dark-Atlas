@@ -55,7 +55,7 @@ export async function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher />
           <AuthMenu />
-          <MobileNav links={links} accountLabel={dict(locale).ui.signIn} />
+          <MobileNav links={links} accountLabel={dict(locale).ui.signIn} registerLabel={dict(locale).ui.signUp} />
         </div>
       </div>
       <div className="h-px bg-gradient-to-r from-transparent via-sky-200/40 to-primary/30 to-transparent" />
