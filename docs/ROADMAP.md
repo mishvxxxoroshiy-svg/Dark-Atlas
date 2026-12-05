@@ -77,6 +77,8 @@ Provider secrets and redirect URLs are deployment configuration. The schema and 
 - [x] Reconstruct the product brief and document the private-case workflow separately from public editorial investigations.
 - [x] Add a dedicated private-case PostgreSQL schema with owner-scoped row-level security, encrypted sensitive payload fields, evidence metadata, timelines, claims, hypotheses, sources, AI-run metadata and access audit.
 - [x] Add a clearly labelled, fictional-only Case Studio interface preview; real personal-data intake remains disabled.
+- [x] Add free public scholarly metadata discovery through OpenAlex and Crossref, separate from private case data.
+- [x] Add a revisioned editorial CMS schema and private media metadata registry; runtime editor remains blocked until database adoption.
 - [ ] Provision PostgreSQL and private object storage; apply migrations 0001–0002 in staging.
 - [ ] Implement encryption envelope/key rotation, private file upload/download, malware scanning, retention, export and deletion.
 - [ ] Implement typed private-case repositories and account-isolation integration tests.
