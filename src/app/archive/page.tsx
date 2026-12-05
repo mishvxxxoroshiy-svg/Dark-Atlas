@@ -31,6 +31,14 @@ export default async function ArchivePage() {
               key={a.id}
               className="corner-frame group relative overflow-hidden rounded-sm border border-white/[0.075] bg-gradient-to-br from-white/[0.045] to-transparent p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-white/[0.035]"
             >
+              {a.coverImage && (
+                <div className="relative -mx-5 -mt-5 mb-5 aspect-[16/9] overflow-hidden border-b border-white/[0.08] sm:-mx-6 sm:-mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.coverImage.src} alt={pick(a.coverImage.alt, locale)} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080b10]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-3 left-4 font-mono text-[8px] uppercase tracking-[0.2em] text-white/75">FIELD IMAGE / ILLUSTRATION</span>
+                </div>
+              )}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.2em]">
                 <span style={{ color: cat.color }}>{pick(cat.name, locale)}</span>
                 <span className="text-muted-foreground/50">·</span>
