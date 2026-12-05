@@ -53,8 +53,8 @@ CREATE TABLE private_case_timeline (
   source_reference_ciphertext bytea,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-CREATE INDEX private_case_timeline_case_time_idx
-  ON private_case_timeline(case_id, occurred_at);
+CREATE INDEX private_case_timeline_case_created_idx
+  ON private_case_timeline(case_id, created_at DESC);
 
 CREATE TABLE private_case_evidence (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -139,7 +139,8 @@ CREATE TABLE private_case_ai_runs (
 );
 CREATE INDEX private_case_ai_runs_case_idx ON private_case_ai_runs(case_id, created_at DESC);
 
--- Audit metadata must contain only operational fields; never include case text, names or document contents.\nCREATE TABLE private_case_access_events (
+-- Audit metadata must contain only operational fields; never include case text, names or document contents.
+CREATE TABLE private_case_access_events (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   case_id uuid NOT NULL REFERENCES private_cases(id) ON DELETE CASCADE,
   owner_account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
