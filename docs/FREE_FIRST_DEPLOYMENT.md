@@ -23,14 +23,14 @@ Limits can change. Recheck provider pricing and limits before enabling public tr
 
 ## Security and no-surprise-cost rules
 
-1. Keep a visible global storage cap below the provider free allowance (initial target: 5 GB total private evidence, 100 MB per file, configurable per account).
-2. Use random object keys; private bucket only; no public object URLs. Generate short-lived signed upload/download URLs only after ownership checks.
-3. Encrypt private case files and sensitive fields before upload/write. Keep encryption keys separate from the database and object store.
-4. Do not accept private case uploads until encryption, account isolation, RLS, deletion/export, backup strategy and malware/file validation are tested.
+1. Keep a visible global private-file cap at 250 MB total and 10 MB per file for the first MVP; enforce it transactionally.
+2. Encrypt private case files and sensitive fields before database writes. Keep the encryption key in a Worker secret, separate from the database.
+3. Do not accept private case uploads until encryption, account isolation, RLS, deletion/export, backup strategy and file-type/magic-byte validation are tested.
+4. Store uploaded content as encrypted blobs; always download as an attachment with safe content headers, never execute or render user files inline.
 5. Use a server-side quota ledger. Reject uploads before the free storage cap; do not allow provider overage as a fallback.
 6. Keep AI on an explicit allowlist of free models. Track daily Neuron usage; queue or reject when the free quota is exhausted. Never auto-fallback to a paid model or external provider.
 7. External AI processing of a private case is disabled until the owner has consented to the named provider and task. Offer data minimization/redaction.
-8. Add monitoring for request quotas, database compute/storage/egress, R2 storage/operations and AI usage. Notify the owner before approaching a cap.
+8. Add monitoring for request quotas, database compute/storage/egress and AI usage. Notify the owner before approaching a cap.
 9. Use a separate encrypted export/backup process. A free database tier with short restore history is not the only copy of private customer data.
 10. No paid resource, billing plan, domain purchase, paid AI key or paid marketplace integration may be provisioned without explicit owner approval.
 
