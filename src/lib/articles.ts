@@ -1,9 +1,8 @@
 import type { Article } from "./types";
 
 /**
- * Starter archive: substantive essays on real research topics.
- * Facts are sourced; demo/sample entries would be marked with a demo tag
- * (none are needed yet — all four are real, sourced topics).
+ * Editorial archive: substantive guides and case studies with checkable sources.
+ * Cover photographs are illustrative and are explicitly labelled as such.
  */
 export const ARTICLES: Article[] = [
   {
