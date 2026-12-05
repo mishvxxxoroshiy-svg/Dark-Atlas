@@ -153,6 +153,12 @@ export default async function HomePage() {
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {latest.map((article, index) => (
             <Link key={article.id} href={`/archive/${article.slug}`} className="atlas-editorial-card group relative overflow-hidden rounded-sm p-5 sm:p-6">
+              {article.coverImage && (
+                <div className="-mx-5 -mt-5 mb-5 aspect-[16/10] overflow-hidden border-b border-white/[0.07] sm:-mx-6 sm:-mt-6">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={article.coverImage.src} alt={pick(article.coverImage.alt, locale)} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" loading="lazy" />
+                </div>
+              )}
               <div className="flex items-center justify-between gap-3"><span className="atlas-kicker" style={{ color: CATEGORIES.find((category) => category.id === article.category)?.color }}>{cat[article.category]}</span><span className="font-mono text-[9px] text-muted-foreground">0{index + 1} / {article.readMinutes} {t.minutes}</span></div>
               <h3 className="mt-7 font-display text-lg font-medium leading-snug tracking-wide transition-colors group-hover:text-sky-100">{pick(article.title, locale)}</h3>
               <p className="mt-3 line-clamp-3 text-xs leading-6 text-muted-foreground">{pick(article.excerpt, locale)}</p>
