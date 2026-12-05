@@ -8,7 +8,7 @@ For a zero-budget public MVP, evaluate and stage this stack:
 
 - **Application hosting:** Cloudflare Workers Free, using the supported Next.js adapter path. Cloudflare currently documents Next.js 16 support through OpenNext; Cloudflare's newer vinext path is recommended for new projects but remains beta, so do not migrate blindly.
 - **Relational database:** Neon Postgres Free. This preserves the existing PostgreSQL migrations and avoids rewriting the schema to D1.
-- **Private file storage:** Cloudflare R2 Standard, with strict application quotas and private buckets. The free monthly allowance is 10 GB-month storage, 1 million Class A operations and 10 million Class B operations. R2 is usage-billed beyond included usage; never assume unlimited free storage.
+- **Private file storage for the first MVP:** encrypted file blobs in Neon Postgres, capped at 10 MB per file and 250 MB total for the whole project. This avoids introducing an R2 billing path before the product is validated. Move to Cloudflare R2 later only after its billing flow and hard quota controls are confirmed.
 - **AI inference:** Cloudflare Workers AI Free allocation, with a daily hard quota of 10,000 Neurons. The app must stop or queue AI work when the allowance is exhausted; it must never silently switch to paid inference.
 - **Source discovery:** OpenAlex and Crossref public bibliographic APIs, already implemented for public metadata search. Respect provider rate limits and terms.
 
@@ -16,7 +16,6 @@ For a zero-budget public MVP, evaluate and stage this stack:
 
 - Cloudflare Workers Free: 100,000 requests/day; 10 ms CPU time per request; 128 MB memory.
 - Cloudflare D1 Free: 5 GB total storage, 5 million rows read/day and 100,000 rows written/day. D1 is not selected initially because the current migrations are PostgreSQL-specific.
-- Cloudflare R2 Standard: 10 GB-month free storage, 1 million Class A operations and 10 million Class B operations per month; usage above the included allowance is billable.
 - Cloudflare Workers AI: 10,000 Neurons/day free allocation; exceeding the allowance on Free causes further inference operations to fail, rather than granting unlimited free compute.
 - Neon Postgres Free: 100 CU-hours per project/month, 1 GB storage per project, up to 20 GB across the account, and 5 GB public network transfer per project/month. Compute scales to zero when idle; quotas can suspend compute or block writes. Free tier does not provide production-grade backup/restore guarantees.
 
@@ -41,16 +40,16 @@ Limits can change. Recheck provider pricing and limits before enabling public tr
 2. Add a Cloudflare Worker deployment configuration and run local Worker-runtime compatibility tests; keep the Vercel build intact until parity is proven.
 3. Create Neon staging database and run the existing PostgreSQL migrations with a migration-only credential.
 4. Implement a typed Postgres repository and remove every production dependency on the JSON filesystem store.
-5. Add R2 private object storage, envelope encryption, signed uploads/downloads, quotas, audit events and malware/file validation.
+5. Add encrypted PostgreSQL blob storage for the first MVP, strict file-size/storage quotas, safe download headers, file-type validation and access audit.
 6. Add a separate least-privilege runtime database role, RLS context from verified sessions, account-isolation tests, backup/export/delete tests.
 7. Add Cloudflare Workers AI as an optional provider with hard daily quotas and no paid fallback.
 8. Run full end-to-end tests on Cloudflare Preview/Workers before changing the public domain or enabling real case intake.
-9. Only after tests pass, move the canonical public hostname to Cloudflare and retire Vercel from public serving.
+9. Only after tests pass, move the canonical public hostname to Cloudflare and retire Vercel from public serving. R2 remains a later capacity upgrade, not a launch prerequisite.
 
 ## Owner actions eventually required
 
 - Create a Neon account/project and select a nearby supported region; copy the pooled runtime connection string and a separate direct migration connection string into the secure deployment environment.
-- In Cloudflare, enable R2 only after reviewing the free allowance and billing flow; create a private bucket for DARK ATLAS.
+- R2 is not required for the first free MVP. Consider it only when the encrypted database-file quota becomes a real limitation and the owner has reviewed billing.
 - Authorize the GitHub repository in Cloudflare Workers Builds or provide the required account/deployment authorization through the Cloudflare dashboard.
 - Choose the canonical public hostname. A free workers.dev hostname can be used for initial testing; a custom domain requires ownership of a domain.
 - Do not paste database URLs, tokens, R2 secrets or encryption keys into ChatGPT or GitHub.
