@@ -30,6 +30,8 @@ const mono = localFont({
 });
 
 export const metadata: Metadata = {
+  applicationName: "DARK ATLAS",
+  appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "DARK ATLAS" },
   title: {
     default: "DARK ATLAS — атлас неизвестного",
     template: "%s — DARK ATLAS",
