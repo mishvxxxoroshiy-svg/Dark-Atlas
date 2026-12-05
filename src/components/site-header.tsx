@@ -40,7 +40,7 @@ export async function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="ml-5 hidden items-center gap-1 rounded-sm border border-white/[0.07] bg-black/20 p-1 lg:flex" aria-label="Основная навигация">
+        <nav className="ml-5 hidden items-center gap-1 rounded-sm border border-white/[0.07] bg-black/20 p-1 lg:flex" aria-label={locale === "en" ? "Main navigation" : locale === "kk" ? "Негізгі навигация" : "Основная навигация"}>
           {links.map((link) => (
             <Link
               key={link.href}
@@ -55,7 +55,7 @@ export async function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher />
           <AuthMenu />
-          <MobileNav links={links} />
+          <MobileNav links={links} moreLabel={locale === "en" ? "More" : locale === "kk" ? "Тағы" : "Ещё"} closeLabel={locale === "en" ? "Close" : locale === "kk" ? "Жабу" : "Закрыть"} navigationLabel={locale === "en" ? "Additional navigation" : locale === "kk" ? "Қосымша навигация" : "Дополнительная навигация"} />
         </div>
       </div>
       <div className="h-px bg-gradient-to-r from-transparent via-sky-200/40 to-primary/30 to-transparent" />
