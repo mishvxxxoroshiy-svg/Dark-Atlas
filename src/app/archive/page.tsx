@@ -28,6 +28,32 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
       <p className="atlas-kicker text-primary">DOCUMENTS / REFERENCE ARCHIVE</p><h1 className="mt-3 font-display text-4xl font-semibold tracking-wide sm:text-5xl">{dict(locale).nav.archive}</h1>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t.archiveLead}</p>
 
+      <section className="mt-7" aria-label={t.categories}>
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{t.categories}</h2>
+          <Link href="/archive" className={`font-mono text-[9px] uppercase tracking-[0.16em] ${!selectedCategory ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>
+            {t.all} · {ARTICLES.length}
+          </Link>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {CATEGORIES.map((category) => {
+            const count = ARTICLES.filter((article) => article.category === category.id).length;
+            const active = selectedCategory === category.id;
+            return (
+              <Link key={category.id} href={`/archive?category=${category.id}`} className={`border p-3 transition-colors ${active ? "border-primary/50 bg-primary/[0.08]" : "border-border/60 bg-card/20 hover:border-primary/30"}`}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[8px] tracking-[0.16em]" style={{ color: category.color }}>{category.code}</span>
+                  <span className="font-mono text-[9px] text-muted-foreground">{count.toString().padStart(2, "0")}</span>
+                </div>
+                <p className="mt-2 text-xs font-medium">{pick(category.name, locale)}</p>
+                <p className="mt-1 line-clamp-2 text-[10px] leading-4 text-muted-foreground">{pick(category.description, locale)}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+      {selectedCategory && <p className="mt-6 font-mono text-[9px] uppercase tracking-[0.16em] text-primary">{pick(getCategory(selectedCategory).name, locale)} / {sorted.length} materials</p>}
+
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {sorted.map((a) => {
           const cat = getCategory(a.category);
