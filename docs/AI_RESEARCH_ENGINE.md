@@ -15,7 +15,8 @@ The AI Research Engine is an evidence workflow, not a free-form answer box. It s
 7. **Cross-check** — compare dates, names, locations and event descriptions. Surface inconsistencies as candidates for human review; do not auto-resolve conflicts based on popularity or model confidence.
 8. **Hypothesis comparison** — retain competing explanations. For each, show what it explains, what contradicts it, what evidence is missing and what observation could distinguish it from alternatives.
 9. **Synthesis** — produce a concise report with a traceable chain from conclusion to claims to source passages. Separate established facts, reported claims, plausible interpretations, unresolved contradictions and unknowns.
-10. **Review and revision** — the owner/editor can accept, reject, amend or annotate findings. Every revision is recorded; AI cannot silently overwrite a human decision.
+10. **Semantic deduplication** — before a new public investigation or branch is created, compare its question, entities, time range and evidence outline against existing dossiers. Show likely overlaps and offer to continue the existing investigation; never silently merge cases.
+11. **Review and revision** — the owner/editor can accept, reject, amend or annotate findings. Every revision is recorded; AI cannot silently overwrite a human decision.
 
 ## Research task types
 
