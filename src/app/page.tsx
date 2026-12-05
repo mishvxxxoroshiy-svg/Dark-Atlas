@@ -161,6 +161,56 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      <section className="border-y border-white/[0.07] bg-[linear-gradient(110deg,hsl(220_20%_9%_/_0.72),hsl(220_20%_6%_/_0.35))]">
+        <div className="mx-auto max-w-[88rem] px-4 py-14 sm:px-6 lg:py-16">
+          <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+            <div>
+              <p className="atlas-kicker text-primary">BEYOND THE MAP / PLATFORM SYSTEMS</p>
+              <h2 className="mt-3 max-w-xl font-display text-2xl font-semibold tracking-wide sm:text-3xl">
+                {locale === "en" ? "A research environment, not a collection of pages." : locale === "kk" ? "Беттер жиынтығы емес, зерттеу ортасы." : "Не набор страниц, а единая исследовательская среда."}
+              </h2>
+            </div>
+            <p className="max-w-2xl text-sm leading-7 text-muted-foreground">
+              {locale === "en"
+                ? "Explore source records, compare competing explanations and discuss open questions. VANTA remains a separate character; the research engine remains accountable to evidence."
+                : locale === "kk"
+                  ? "Дереккөздерді зерттеңіз, түрлі түсіндірмелерді салыстырыңыз және ашық сұрақтарды талқылаңыз. VANTA — жеке тұлға, ал зерттеу жүйесі дәлелдерге сүйенеді."
+                  : "Изучайте первоисточники, сопоставляйте версии и обсуждайте открытые вопросы. VANTA остаётся отдельной личностью, а исследовательский движок отвечает за работу с доказательствами."}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <Link href="/sources" className="group atlas-panel rounded-sm p-5 transition-colors hover:border-sky-200/30 hover:bg-white/[0.045]">
+              <span className="atlas-kicker text-sky-100/65">05 / PROVENANCE</span>
+              <h3 className="mt-4 font-display text-lg tracking-wide">{nav.sources}</h3>
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">{t.sources} · {t.openOriginal}</p>
+              <ArrowRight className="mt-5 h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary" />
+            </Link>
+            <Link href="/forum" className="group atlas-panel rounded-sm p-5 transition-colors hover:border-sky-200/30 hover:bg-white/[0.045]">
+              <span className="atlas-kicker text-sky-100/65">06 / COMMUNITY</span>
+              <h3 className="mt-4 font-display text-lg tracking-wide">{nav.community}</h3>
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">{t.forumLead}</p>
+              <ArrowRight className="mt-5 h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary" />
+            </Link>
+            <Link href="/ai" className="group atlas-panel rounded-sm p-5 transition-colors hover:border-sky-200/30 hover:bg-white/[0.045]">
+              <span className="atlas-kicker text-sky-100/65">07 / RESEARCH ENGINE</span>
+              <h3 className="mt-4 font-display text-lg tracking-wide">{nav.ai}</h3>
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">{t.aiDisclaimer}</p>
+              <ArrowRight className="mt-5 h-4 w-4 text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-primary" />
+            </Link>
+            <Link href="/vanta" className="group relative overflow-hidden rounded-sm border border-primary/25 bg-[radial-gradient(ellipse_at_90%_10%,hsl(352_55%_35%_/_0.2),transparent_55%),linear-gradient(145deg,hsl(220_20%_12%_/_0.9),hsl(222_24%_6%_/_0.96))] p-5 transition-colors hover:border-primary/50">
+              <span className="atlas-kicker text-primary/90">08 / CHARACTER SPACE</span>
+              <h3 className="mt-4 font-display text-lg tracking-[0.12em]">VANTA</h3>
+              <p className="mt-2 text-xs leading-6 text-muted-foreground">
+                {locale === "en" ? "An independent character with her own memory boundaries and shared core." : locale === "kk" ? "Өз жадының шекаралары мен ортақ өзегі бар тәуелсіз тұлға." : "Самостоятельная личность со своими границами памяти и единым ядром."}
+              </p>
+              <ArrowRight className="mt-5 h-4 w-4 text-primary transition-all group-hover:translate-x-1" />
+              <span className="pointer-events-none absolute -bottom-10 -right-2 font-display text-8xl text-white/[0.025]">V</span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
