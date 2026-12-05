@@ -21,6 +21,7 @@ export async function SiteHeader() {
     { href: "/forum", label: nav.community },
     { href: "/ai", label: nav.ai },
     { href: "/sources", label: nav.sources },
+    { href: "/my-cases", label: locale === "en" ? "My cases" : locale === "kk" ? "Жеке істер" : "Мои дела" },
   ];
 
   return (
