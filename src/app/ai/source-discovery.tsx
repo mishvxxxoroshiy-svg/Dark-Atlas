@@ -26,7 +26,7 @@ export function SourceDiscovery() {
   const t = labels[locale] ?? labels.ru;
   const [query, setQuery] = useState("");
   const [sources, setSources] = useState<Source[]>([]);
-  const [status, setStatus] = useState<"idle" | "loading" | "error" | "empty" | "done">("idle");
+  const [status, setStatus] = useState<"idle" | "loading" | "error" | "auth" | "empty" | "done">("idle");
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -66,7 +66,7 @@ export function SourceDiscovery() {
         <input value={query} onChange={(event) => setQuery(event.target.value)} minLength={3} maxLength={180} placeholder={t.placeholder} className="h-11 min-w-0 flex-1 border border-border bg-background/70 px-3 text-sm outline-none focus:border-primary/50" />
         <button type="submit" disabled={status === "loading" || query.trim().length < 3} className="flex h-11 items-center justify-center gap-2 border border-primary/40 bg-primary/10 px-5 font-mono text-[10px] uppercase tracking-[0.16em] text-foreground hover:bg-primary/20 disabled:opacity-50"><Search className="h-3.5 w-3.5" />{status === "loading" ? t.loading : t.search}</button>
       </form>
-      {status === "error" && <p className="mt-4 text-xs text-destructive">{t.error}</p>}
+      {status === "error" && <p className="mt-4 text-xs text-destructive">{t.error}</p>}\n      {status === "auth" && <p className="mt-4 text-xs text-muted-foreground">{t.signIn}</p>}
       {status === "empty" && <p className="mt-4 text-xs text-muted-foreground">{t.noResults}</p>}
       {sources.length > 0 && <div className="mt-5 space-y-2">{sources.map((source) => <article key={source.id} className="border border-border/60 bg-background/40 p-4"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-mono text-[8px] uppercase tracking-[0.16em] text-primary">{source.provider} · {source.year ?? "Year unknown"}</span><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[10px] text-muted-foreground hover:text-foreground">Open source <ExternalLink className="h-3 w-3" /></a></div><h3 className="mt-2 text-sm font-medium leading-snug">{source.title}</h3>{source.authors.length > 0 && <p className="mt-1 text-[10px] text-muted-foreground">{source.authors.join(", ")}</p>}{source.publisher && <p className="mt-1 text-[10px] text-muted-foreground/70">{source.publisher}</p>}</article>)}</div>}
     </section>
