@@ -9,6 +9,7 @@ DARK ATLAS is a research environment, not a generic news feed or a chat wrapper.
 3. **Knowledge graph** — people, organizations, places, events and explicit relationships.
 4. **Archive and sources** — articles, documents, external references, provenance and licensing.
 5. **Community and governance** — user hypotheses, discussion, moderation, editorial review and administration.
+6. **Private Case Studio** — owner-only personal investigations, separate from public editorial cases and community content.
 
 The current recovered application already contains routes and domain modules for these areas. It uses typed, localized starter data in `src/lib` and an App Router interface in `src/app`.
 
@@ -30,7 +31,8 @@ Next.js application + authenticated API
       |
 Application services
   |-- Identity and access
-  |-- Investigation service
+  |-- Public editorial investigation service
+  |-- Private Case Studio service (strict owner isolation)
   |-- Evidence ledger and source registry
   |-- Atlas / entity / relationship services
   |-- Forum and moderation
@@ -92,3 +94,14 @@ The stable internal account can link Telegram, Google, Yandex ID, Apple and pass
 ## Registration protection
 
 Registration uses a branded DARK ATLAS presentation around a server-verified managed challenge. Cloudflare Turnstile is the initial provider candidate; its Siteverify response must be checked server-side for every registration. A custom visual puzzle is not considered a security control unless it has server-issued, expiring, single-use challenges and has passed adversarial testing. Rate limiting remains a separate mandatory layer. See `docs/CAPTCHA_AND_ABUSE.md`.
+
+
+## Editorial publishing boundary
+
+The editorial CMS schema is introduced in `db/migrations/0003_editorial_cms.sql`. It stores localized article/investigation drafts, source manifests, revision snapshots and media metadata. The current public archive is still seeded from TypeScript modules; the admin interface can currently change publication status but cannot persist article-body edits. The CMS schema is not runtime-active until PostgreSQL repositories and media storage are provisioned.
+
+The AI page also has a public scholarly metadata discovery adapter for OpenAlex and Crossref. It returns bibliographic metadata only; it does not establish that a source supports a claim. Queries leave DARK ATLAS for those public catalogues, so private case data must never be sent through this endpoint.
+
+## Private Case Studio boundary
+
+Private personal cases are a separate domain and must never be represented by public editorial investigation records. The dedicated schema is introduced in `db/migrations/0002_private_case_studio.sql`. Every private record is owner-scoped, every sensitive free-text payload is application-encrypted, and PostgreSQL RLS is defense in depth. Private evidence binaries live only in private object storage and are referenced by opaque object keys and content hashes. AI processing requires per-case explicit consent; ordinary logs store metadata only. The demo UI at `/my-cases` is fictional and must not accept real personal information until the release gates in `docs/PRIVATE_CASE_STUDIO.md` pass.

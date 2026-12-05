@@ -21,7 +21,7 @@ const PRIMARY = [
   { href: "/graph", Icon: Network },
 ] as const;
 
-export function MobileNav({ links }: { links: NavLink[] }) {
+export function MobileNav({ links, accountLabel, registerLabel }: { links: NavLink[]; accountLabel: string; registerLabel: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const primaryLinks = PRIMARY.map((item) => ({
@@ -46,6 +46,9 @@ export function MobileNav({ links }: { links: NavLink[] }) {
             aria-label="Additional navigation"
             className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[70] rounded-xl border border-border bg-card/95 p-2 shadow-2xl backdrop-blur-xl lg:hidden"
           >
+            <Link href="/login" onClick={() => setOpen(false)} className="mb-2 flex min-h-12 items-center justify-between border border-primary/35 bg-primary/10 px-4 font-mono text-[10px] uppercase tracking-[0.18em] text-foreground transition-colors hover:bg-primary/20">
+              <span>{accountLabel} / {registerLabel}</span><span aria-hidden>↗</span>
+            </Link>
             <div className="grid grid-cols-2 gap-1">
               {secondaryLinks.map((link) => {
                 const active = pathname === link.href || pathname.startsWith(`${link.href}/`);

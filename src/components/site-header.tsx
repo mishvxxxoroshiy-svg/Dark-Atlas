@@ -21,6 +21,7 @@ export async function SiteHeader() {
     { href: "/forum", label: nav.community },
     { href: "/ai", label: nav.ai },
     { href: "/sources", label: nav.sources },
+    { href: "/my-cases", label: locale === "en" ? "My cases" : locale === "kk" ? "Жеке істер" : "Мои дела" },
   ];
 
   return (
@@ -55,7 +56,7 @@ export async function SiteHeader() {
         <div className="ml-auto flex items-center gap-2">
           <LanguageSwitcher />
           <AuthMenu />
-          <MobileNav links={links} />
+          <MobileNav links={links} accountLabel={dict(locale).ui.signIn} registerLabel={dict(locale).ui.signUp} />
         </div>
       </div>
       <div className="h-px bg-gradient-to-r from-transparent via-sky-200/40 to-primary/30 to-transparent" />

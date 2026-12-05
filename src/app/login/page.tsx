@@ -115,6 +115,20 @@ export default function LoginPage() {
           </button>
         </form>
 
+        <div className="mt-6 border-t border-border/60 pt-5">
+          <p className="mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+            {locale === "en" ? "Other sign-in methods" : locale === "kk" ? "Басқа кіру тәсілдері" : "Другие способы входа"}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {["Apple ID", "Google", "Telegram", "Яндекс ID"].map((provider) => (
+              <button key={provider} type="button" disabled aria-disabled="true" title={locale === "en" ? "Provider integration is not configured yet" : locale === "kk" ? "Провайдер әлі қосылмаған" : "Интеграция провайдера ещё не настроена"} className="flex h-11 items-center justify-between border border-border/60 bg-background/30 px-3 text-xs text-muted-foreground opacity-60">
+                <span>{provider}</span>
+                <span className="font-mono text-[8px] uppercase tracking-[0.1em]">{locale === "en" ? "Soon" : locale === "kk" ? "Кейін" : "Скоро"}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={() => {
