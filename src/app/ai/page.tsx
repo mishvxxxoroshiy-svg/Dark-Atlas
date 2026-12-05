@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { dict, normalizeLocale } from "@/lib/i18n";
 import { AiPanel } from "./ai-panel";
+import { SourceDiscovery } from "./source-discovery";
 
 export const metadata: Metadata = {
   title: "AI",
@@ -33,6 +34,8 @@ export default async function AiPage() {
           loading: t.loading,
         }}
       />
+
+      <SourceDiscovery />
 
       <section className="atlas-panel mt-10 rounded-sm p-5 sm:p-6">
         <h2 className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground">
