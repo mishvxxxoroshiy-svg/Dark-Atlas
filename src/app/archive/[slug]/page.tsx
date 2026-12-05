@@ -90,7 +90,7 @@ export default async function ArticlePage({ params }: Params) {
             <span className="absolute bottom-4 left-4 font-mono text-[9px] uppercase tracking-[0.22em] text-white/75">DARK ATLAS / FIELD IMAGE</span>
           </div>
           <figcaption className="flex items-center justify-between gap-3 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
-            <span>{art.coverImage.credit}</span><span>Иллюстрация · не доказательство</span>
+            <span>{art.coverImage.credit}</span><span>{locale === "en" ? "Illustration · not evidence" : locale === "kk" ? "Иллюстрация · дәлел емес" : "Иллюстрация · не доказательство"}</span>
           </figcaption>
         </figure>
       )}
