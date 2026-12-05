@@ -81,6 +81,20 @@ export default async function ArticlePage({ params }: Params) {
         </div>
       </header>
 
+      {art.coverImage && (
+        <figure className="mt-8 overflow-hidden border border-white/10 bg-black/30">
+          <div className="relative aspect-[16/9] overflow-hidden">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={art.coverImage.src} alt={pick(art.coverImage.alt, locale)} className="h-full w-full object-cover" loading="eager" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080b10]/75 via-transparent to-transparent" />
+            <span className="absolute bottom-4 left-4 font-mono text-[9px] uppercase tracking-[0.22em] text-white/75">DARK ATLAS / FIELD IMAGE</span>
+          </div>
+          <figcaption className="flex items-center justify-between gap-3 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+            <span>{art.coverImage.credit}</span><span>Иллюстрация · не доказательство</span>
+          </figcaption>
+        </figure>
+      )}
+
       <div className="mt-8 space-y-5">
         {art.blocks.map((b, i) =>
           b.kind === "h" ? (
