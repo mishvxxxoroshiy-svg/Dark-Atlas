@@ -102,6 +102,8 @@ export interface Article {
   tags: string[];
   title: LocalizedText;
   excerpt: LocalizedText;
+  /** Editorial cover image; illustrative media is never presented as evidence. */
+  coverImage?: { src: string; alt: LocalizedText; credit: string };
   /** Block-based content: heading or paragraph. */
   blocks: Array<{ kind: "p" | "h"; text: LocalizedText }>;
   confidence: Confidence;
