@@ -187,61 +187,61 @@ CREATE POLICY private_case_people_owner_only ON private_case_people
 CREATE POLICY private_case_timeline_owner_only ON private_case_timeline
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_timeline.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_timeline.owner_account_id)
   );
 
 CREATE POLICY private_case_evidence_owner_only ON private_case_evidence
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_evidence.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_evidence.owner_account_id)
   );
 
 CREATE POLICY private_case_sources_owner_only ON private_case_sources
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_sources.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_sources.owner_account_id)
   );
 
 CREATE POLICY private_case_claims_owner_only ON private_case_claims
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_claims.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_claims.owner_account_id)
   );
 
 CREATE POLICY private_case_hypotheses_owner_only ON private_case_hypotheses
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_hypotheses.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_hypotheses.owner_account_id)
   );
 
 CREATE POLICY private_case_ai_runs_owner_only ON private_case_ai_runs
   USING (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_ai_runs.owner_account_id)
   )
   WITH CHECK (
     owner_account_id = nullif(current_setting('app.account_id', true), '')::uuid
-    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_people.owner_account_id)
+    AND EXISTS (SELECT 1 FROM private_cases c WHERE c.id = case_id AND c.owner_account_id = private_case_ai_runs.owner_account_id)
   );
 
 CREATE POLICY private_case_access_events_owner_only ON private_case_access_events
