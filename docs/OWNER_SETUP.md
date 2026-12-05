@@ -40,7 +40,7 @@ Official guide: https://developers.google.com/identity/oauth2/web/guides/get-goo
 4. Name it DARK ATLAS and provide a support contact.
 5. Request only the minimum login/profile permissions needed.
 6. Register the exact Yandex callback URL above in the platform/redirect settings.
-7. Save the application ID and secret in Vercel as sensitive values:
+7. Save the application ID and secret in the Cloudflare Worker as secrets:
    - `YANDEX_CLIENT_ID`
    - `YANDEX_CLIENT_SECRET`
 
@@ -52,7 +52,7 @@ Official guide: https://yandex.ru/dev/id/doc/ru/register-auth
 2. Create a dedicated DARK ATLAS login bot with `/newbot`, or explicitly decide that an existing DARK ATLAS-owned bot will also serve as the login identity.
 3. Open the bot's Login Widget / Telegram Login settings and add the canonical website origin and the exact Telegram callback URL above to Allowed URLs.
 4. Copy the Telegram Login Client ID and Client Secret shown by BotFather's Login settings. Also keep the bot token and username.
-5. Add these as sensitive Vercel environment values:
+5. Add these as Cloudflare Worker secrets:
    - `TELEGRAM_CLIENT_ID`
    - `TELEGRAM_CLIENT_SECRET`
    - `TELEGRAM_BOT_TOKEN`
@@ -86,16 +86,18 @@ Official guides:
 
 ## Where to add credentials
 
-Open the DARK ATLAS project in Vercel → Settings → Environment Variables:
-https://vercel.com/dashboard
+Production target: Cloudflare Workers. Open Cloudflare Dashboard → Workers & Pages → DARK ATLAS Worker → Settings → Variables and Secrets:
+https://dash.cloudflare.com/
 
-Add provider credentials as Encrypted/Sensitive values for Preview and Production only when the matching callback implementation is deployed. Never put secrets in `NEXT_PUBLIC_*` variables.
+Add credentials as Worker Secrets, not plaintext variables. Never put secrets in `NEXT_PUBLIC_*` variables. The current Vercel project remains an engineering preview; do not rely on its environment variables for the future production Worker.
 
 Other required server configuration:
 - `APP_URL` — canonical public HTTPS origin.
 - `AUTH_SECRET` — high-entropy server-only session secret.
-- `DATABASE_URL` — only after a persistent PostgreSQL provider is selected and runtime repositories are implemented.
+- `DATABASE_URL` — Neon pooled runtime connection string after the database adapter is implemented.
+- `DATABASE_MIGRATION_URL` — separate direct migration connection string, used only by migration automation.
 - `ADMIN_BOOTSTRAP_TOKEN` — one-time first-admin bootstrap secret; remove/rotate after bootstrap.
+- `R2_*` credentials/bindings — only after the private bucket is created and upload code is ready.
 
 ## What the owner should send back
 
