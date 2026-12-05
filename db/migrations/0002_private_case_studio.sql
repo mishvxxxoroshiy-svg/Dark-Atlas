@@ -46,7 +46,7 @@ CREATE TABLE private_case_timeline (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   case_id uuid NOT NULL REFERENCES private_cases(id) ON DELETE CASCADE,
   owner_account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
-  occurred_at timestamptz,
+  occurred_at_ciphertext bytea,
   date_precision text NOT NULL DEFAULT 'unknown'
     CHECK (date_precision IN ('exact','day','month','year','approximate','unknown')),
   entry_ciphertext bytea NOT NULL,
@@ -139,7 +139,7 @@ CREATE TABLE private_case_ai_runs (
 );
 CREATE INDEX private_case_ai_runs_case_idx ON private_case_ai_runs(case_id, created_at DESC);
 
-CREATE TABLE private_case_access_events (
+-- Audit metadata must contain only operational fields; never include case text, names or document contents.\nCREATE TABLE private_case_access_events (
   id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   case_id uuid NOT NULL REFERENCES private_cases(id) ON DELETE CASCADE,
   owner_account_id uuid NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
