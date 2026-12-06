@@ -288,11 +288,15 @@ export const ARTICLES: Article[] = [
       { kind: "h", text: { ru: "Легенды и проверяемые следы", en: "Legends and verifiable traces" } },
       { kind: "p", text: { ru: "В доступных открытых источниках пока не обнаружены надёжно подтверждённые сообщения о НЛО, призраках или чупакабре именно в Таловой и соседнем Партизане. Поэтому материал открывает исследовательское направление, а не выдаёт фольклор за установленный факт. Для продолжения нужны местные устные свидетельства с датами, точными местами и независимыми подтверждениями, а также археологические паспорта объектов.", en: "The open sources located so far contain no reliably corroborated reports of UFOs, ghosts or chupacabras specifically in Talovaya or nearby Partizan. This article therefore opens a research lead rather than presenting folklore as fact. Further work needs dated local testimony, precise locations, independent corroboration and the archaeological site records." } }
     ],
+      { kind: "h", text: { ru: "Что скрывается за названием «Партизан»", en: "What lies behind the name 'Partizan'" } },
+      { kind: "p", text: { ru: "В окрестной географии есть ещё один исторический след: в справочных материалах соседние Карпово (ныне Тындала) и Белоглинка фигурируют под прежними названиями, связанными с совхозом «Красный Партизан» и его фермой № 2. Это помогает объяснить, почему местные жители могут называть разные точки одним старым именем «Партизан». Белоглинка была упразднена в 2011 году. Пока это подтверждённая историко-географическая зацепка, а не свидетельство отдельного криминального или паранормального события.", en: "There is another historical trace in the surrounding geography: reference material records nearby Karpovo (now Tyndala) and Beloglinka under former names associated with the Krasny Partizan state farm and its Farm No. 2. This may explain why locals use the old name 'Partizan' for more than one place. Beloglinka was abolished as a settlement in 2011. This is a documented historical-geographic lead, not evidence of a criminal or paranormal event." } }
+    ],
     confidence: "documented",
     locationIds: [],
     sources: [
       { label: "Әділет — State list of local historical and cultural monuments of West Kazakhstan Region (entries 819–821)", url: "https://insecure.zan.kz/rus/docs/V20Z0006567" },
-      { label: "Talovaya, West Kazakhstan — historical and geographic reference", url: "https://ru.wikipedia.org/wiki/Таловая_(Западно-Казахстанская_область)" }
+      { label: "Talovaya, West Kazakhstan — historical and geographic reference", url: "https://ru.wikipedia.org/wiki/Таловая_(Западно-Казахстанская_область)" },
+      { label: "Beloglinka — former Farm No. 2 of Krasny Partizan; Karpovo/Tyndala — former sovkhoz name", url: "https://ru.wikipedia.org/wiki/Белоглинка_(Западно-Казахстанская_область)" }
     ]
   },
 ];
