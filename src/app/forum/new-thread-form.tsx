@@ -14,15 +14,17 @@ interface CategoryOption {
 export default function NewThreadForm({
   categories,
   signedIn,
+  caseContext,
 }: {
   categories: CategoryOption[];
   signedIn: boolean;
+  caseContext?: { slug: string; title: string };
 }) {
   const { t } = useLocale();
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [title, setTitle] = useState("");
-  const [body, setBody] = useState("");
+  const [title, setTitle] = useState(caseContext ? `Досье: ${caseContext.title}` : "");
+  const [body, setBody] = useState(caseContext ? `Обсуждение досье DARK ATLAS: ${caseContext.title} (/investigations/${caseContext.slug}).\\n\\nНовая зацепка или источник:\\n` : "");
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? "unsolved");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
