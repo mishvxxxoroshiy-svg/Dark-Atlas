@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ARTICLES } from "@/lib/articles";
 import { INVESTIGATIONS } from "@/lib/investigations";
@@ -80,6 +81,8 @@ export default async function ArticlePage({ params }: Params) {
           ))}
         </div>
       </header>
+
+      {art.image && <div className="relative mt-6 aspect-[16/8] overflow-hidden border border-border/60 bg-black/30"><Image src={art.image} alt={pick(art.title, locale)} fill priority sizes="(max-width: 768px) 100vw, 900px" className="object-cover" /></div>}
 
       <div className="mt-8 space-y-5">
         {art.blocks.map((b, i) =>
