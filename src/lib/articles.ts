@@ -239,6 +239,61 @@ export const ARTICLES: Article[] = [
         url: "https://api.openalex.org/works?search=kazakhstan%20famine%20demography",
       },
     ],
+  },,
+{
+    id: "art-yakovenko-shalgai",
+    slug: "yakovenko-shalgai-2016",
+    image: "/images/yakovenko-file.svg",
+    category: "unsolved",
+    date: "2026-12-06",
+    readMinutes: 8,
+    tags: ["ЗКО", "Шалгай", "криминальная хроника", "архив"],
+    title: { ru: "Дело Виктора Яковенко: смерть в Шалгае и вопросы без ответа", en: "The Viktor Yakovenko case: a death in Shalgai and unanswered questions" },
+    excerpt: { ru: "В декабре 2016 года в собственном доме нашли 22-летнего водителя сельского акима. Публикации того времени описывали признаки насильственной смерти; позднее стало известно о прекращении дела. Восстанавливаем хронологию по открытым источникам.", en: "In December 2016, a 22-year-old village akim's driver was found dead at home. Contemporary reports described signs of violence; later reports said the case had been discontinued. Reconstructing the timeline from public sources." },
+    blocks: [
+      { kind: "h", text: { ru: "Утро, когда водитель не вышел на работу", en: "The morning the driver did not report to work" } },
+      { kind: "p", text: { ru: "Виктор Яковенко работал водителем в сельском акимате Шалгая. 2 декабря 2016 года он не появился на работе. Сотрудники акимата пришли к его дому; позже родственник смог попасть внутрь и обнаружил тело. По сообщениям СМИ, накануне отец Виктора уехал в командировку, и молодой человек оставался дома один. Эти сведения опубликованы журналистами со ссылкой на местных собеседников и не заменяют материалы уголовного дела.", en: "Viktor Yakovenko worked as a driver for the Shalgai rural akimat. On 2 December 2016 he did not report for work. Akimat staff went to his home; a relative later entered and found him. Media reports said his father had left on a work trip and Viktor was alone. These details come from contemporary reporting and are not a substitute for the criminal case file." } },
+      { kind: "h", text: { ru: "Что сообщали журналисты", en: "What journalists reported" } },
+      { kind: "p", text: { ru: "В публикации Tengrinews от 7 декабря 2016 года со ссылкой на соседа, участвовавшего в осмотре как понятой, описывались связанные руки и необычные обстоятельства обнаружения тела. Редакция Dark Atlas сознательно не превращает эти детали в сенсационный пересказ: они важны только как часть опубликованного свидетельства, достоверность и полноту которого необходимо сверять с официальными документами.", en: "A 7 December 2016 Tengrinews report, quoting a neighbour who attended the scene as a witness, described bound hands and unusual circumstances. Dark Atlas does not sensationalize these details: they remain a published witness account that should be checked against official records." } },
+      { kind: "h", text: { ru: "Хронология расследования и противоречие статусов", en: "Investigation timeline and conflicting status reports" } },
+      { kind: "p", text: { ru: "В декабре 2016 года полиция сообщала, что дело не раскрыто. В январе 2017 года прокуратура подтверждала досудебное расследование по статье об убийстве. В апреле 2017 года Tengrinews передал сообщение о прекращении дела: следствие не усмотрело состава преступления. В той же публикации приводилась критика этого решения и обещание прокуратуры проверить его законность. В открытых источниках, найденных для этой публикации, нет доступного итогового постановления проверки или полного процессуального документа.", en: "In December 2016 police said the case was unsolved. In January 2017 the prosecutor's office confirmed a pre-trial investigation under the murder statute. In April 2017 Tengrinews reported that the case had been discontinued because investigators found no corpus delicti. The same report quoted criticism and a promise of prosecutorial review. The public sources located for this article do not include the final review decision or complete procedural documents." } },
+      { kind: "h", text: { ru: "Что ещё требуется проверить", en: "What still needs verification" } },
+      { kind: "p", text: { ru: "Ключевые вопросы для дальнейшей работы: точная дата обнаружения тела; заключение судебно-медицинской экспертизы; процессуальное основание прекращения дела; проводилась ли прокурорская проверка и чем она завершилась; сохранились ли дополнительные публикации местной газеты «Надежда». Мы не называем конкретных подозреваемых и не строим версии о личной жизни погибшего: открытых доказательств для этого недостаточно.", en: "Key research questions: the exact discovery date; the forensic conclusion; the legal grounds for discontinuance; whether the promised prosecutorial review took place and its outcome; and whether further reports survive in the local Nadezhda newspaper. We name no suspects and speculate neither about the victim's private life nor motives: public evidence is insufficient." } }
+    ],
+    confidence: "documented",
+    locationIds: [],
+    investigationId: "inv-yakovenko-shalgai",
+    sources: [
+      { label: "Tengrinews — new details in the death of the akim's driver (7 Dec 2016)", url: "https://tengrinews.kz/crime/stali-izvestny-novye-detali-zagadocnoi-smerti-voditelia-307686/" },
+      { label: "MGorod — the murder of the rural akim's driver remains unsolved (23 Dec 2016)", url: "https://mgorod.kz/news/ubijstvo-voditelya-selskogo-akima-v-zko-ostaetsya-neraskrytym" },
+      { label: "MGorod — prosecutor's office statement on the investigation (11 Jan 2017)", url: "https://mgorod.kz/news/zhitel-zko-izbezhal-nakazaniya-za-razglashenie-podrobnostej-ubijstva-v-svyazi-s-amnestiej" },
+      { label: "Tengrinews — case discontinued; questions raised (15 Apr 2017)", url: "https://tengrinews.kz/crime/zagadocnaia-smert-22-letnego-voditelia-akima-delo-zaslo-316160/" }
+    ]
+  },
+  {
+    id: "art-talovaya-burial-mounds",
+    slug: "talovaya-three-ancient-necropolises",
+    image: "/images/talovaya-field.svg",
+    category: "dark-history",
+    date: "2026-12-06",
+    readMinutes: 6,
+    tags: ["Таловая", "археология", "ранний железный век", "ЗКО"],
+    title: { ru: "Таловая: три древних могильника на краю степи", en: "Talovaya: three ancient burial grounds on the steppe edge" },
+    excerpt: { ru: "Рядом с небольшим селом в Западно-Казахстанской области официально учтены три археологических могильника эпохи раннего железного века. Что известно о них — и чего пока нельзя утверждать.", en: "Three Early Iron Age burial grounds are officially listed near a small village in West Kazakhstan. What is known about them — and what cannot yet be claimed." },
+    blocks: [
+      { kind: "h", text: { ru: "Село с долгой историей", en: "A village with a long history" } },
+      { kind: "p", text: { ru: "Таловая входит в Шалгайский сельский округ Западно-Казахстанской области. Исторические справочные сведения относят основание хутора Таловый к 1837 году; поселение находилось на старом торговом тракте и у реки Таловой, притока Камелика. Это пограничная степная территория, чья история значительно старше современных административных границ.", en: "Talovaya belongs to the Shalgai rural district in West Kazakhstan. Historical reference material dates the Talovy hamlet to 1837; the settlement stood on an old trade route by the Talovaya River, a tributary of the Kamelik. Its history predates modern administrative borders." } },
+      { kind: "h", text: { ru: "Три объекта в государственном перечне", en: "Three sites in the state register" } },
+      { kind: "p", text: { ru: "В государственном списке памятников истории и культуры местного значения ЗКО перечислены могильники Таловая I, II и III, отнесённые к эпохе раннего железного века. В документе указаны ориентировочные расстояния: 1,5 км, 4 км и 5,5 км к юго-востоку от села соответственно. Это археологические памятники, а не подтверждение недавних тайных захоронений или криминальных эпизодов.", en: "The West Kazakhstan state register of local historical and cultural monuments lists Talovaya I, II and III as Early Iron Age burial grounds. The document gives approximate distances of 1.5 km, 4 km and 5.5 km southeast of the village. These are archaeological sites, not evidence of recent secret burials or criminal incidents." } },
+      { kind: "h", text: { ru: "Легенды и проверяемые следы", en: "Legends and verifiable traces" } },
+      { kind: "p", text: { ru: "В доступных открытых источниках пока не обнаружены надёжно подтверждённые сообщения о НЛО, призраках или чупакабре именно в Таловой и соседнем Партизане. Поэтому материал открывает исследовательское направление, а не выдаёт фольклор за установленный факт. Для продолжения нужны местные устные свидетельства с датами, точными местами и независимыми подтверждениями, а также археологические паспорта объектов.", en: "The open sources located so far contain no reliably corroborated reports of UFOs, ghosts or chupacabras specifically in Talovaya or nearby Partizan. This article therefore opens a research lead rather than presenting folklore as fact. Further work needs dated local testimony, precise locations, independent corroboration and the archaeological site records." } }
+    ],
+    confidence: "documented",
+    locationIds: [],
+    sources: [
+      { label: "Әділет — State list of local historical and cultural monuments of West Kazakhstan Region (entries 819–821)", url: "https://insecure.zan.kz/rus/docs/V20Z0006567" },
+      { label: "Talovaya, West Kazakhstan — historical and geographic reference", url: "https://ru.wikipedia.org/wiki/Таловая_(Западно-Казахстанская_область)" }
+    ]
   },
 ];
 
