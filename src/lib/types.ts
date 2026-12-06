@@ -74,6 +74,7 @@ export interface TimelineEntry {
 }
 
 export interface Investigation {
+  image?: string;
   id: string;
   slug: string;
   category: CategoryId;
@@ -94,6 +95,7 @@ export interface Investigation {
 }
 
 export interface Article {
+  image?: string;
   id: string;
   slug: string;
   category: CategoryId;
