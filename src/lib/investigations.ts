@@ -436,5 +436,52 @@ export const INVESTIGATIONS: Investigation[] = [
         url: "https://www.nature.com/articles/d41586-019-00545-z",
       },
     ],
+  },,
+{
+    id: "inv-yakovenko-shalgai",
+    slug: "yakovenko-shalgai-2016",
+    image: "/images/yakovenko-file.svg",
+    category: "unsolved",
+    status: "cold",
+    period: "2016–2017 / public record review",
+    title: { ru: "Виктор Яковенко: дело из Шалгай", en: "Viktor Yakovenko: the Shalgai case" },
+    summary: { ru: "22-летний водитель сельского акима был найден мёртвым в собственном доме в декабре 2016 года. Публичные сообщения о ходе дела противоречат друг другу: сначала оно числилось нераскрытым, затем сообщалось о прекращении расследования за отсутствием состава преступления. Досье собирает только проверяемые публикации и вопросы, требующие документов.", en: "A 22-year-old rural akim's driver was found dead at home in December 2016. Public reports conflict: first the case was described as unsolved, later as discontinued for lack of corpus delicti. This dossier collects verifiable reporting and questions that still require documents." },
+    facts: [
+      { ru: "Виктор Яковенко, 22 года, работал водителем в сельском акимате посёлка Шалгай Зеленовского района ЗКО.", en: "Viktor Yakovenko, 22, worked as a driver for the rural akimat in Shalgai, West Kazakhstan." },
+      { ru: "Тело обнаружили в его собственном доме 2 декабря 2016 года после того, как он не вышел на работу.", en: "His body was found at home on 2 December 2016 after he failed to report for work." },
+      { ru: "В декабре 2016 года полиция сообщала, что дело о смерти молодого человека остаётся нераскрытым.", en: "In December 2016 police said the case remained unsolved." },
+      { ru: "В январе 2017 года прокуратура подтверждала досудебное расследование по статье 99 УК РК; отдельно расследовалось разглашение данных следствия.", en: "In January 2017 the prosecutor's office confirmed a pre-trial investigation under Article 99; a separate inquiry concerned disclosure of investigative details." },
+      { ru: "В апреле 2017 года Tengrinews сообщил о прекращении дела, поскольку следствие не усмотрело состава преступления.", en: "In April 2017 Tengrinews reported that the case had been discontinued because investigators found no corpus delicti." }
+    ],
+    evidence: [
+      { ru: "Публикация Tengrinews от 7 декабря 2016 года с пересказом показаний соседа, присутствовавшего при осмотре как понятой.", en: "Tengrinews report of 7 December 2016 quoting a neighbour who attended the scene as a witness." },
+      { ru: "Сообщение MGorod от 23 декабря 2016 года: полиция называла дело нераскрытым.", en: "MGorod report of 23 December 2016 stating police considered the case unsolved." },
+      { ru: "Публикация MGorod от 11 января 2017 года со ссылкой на прокуратуру о расследовании по статье 99 УК РК.", en: "MGorod report of 11 January 2017 quoting the prosecutor's office on the Article 99 investigation." },
+      { ru: "Публикация Tengrinews от 15 апреля 2017 года о прекращении дела и критике этого решения.", en: "Tengrinews report of 15 April 2017 on discontinuance and criticism of that decision." }
+    ],
+    versions: [
+      { title: { ru: "Официальное процессуальное решение: прекращение дела", en: "Official procedural outcome: discontinuance" }, body: { ru: "В апреле 2017 года СМИ сообщили, что следствие не усмотрело состава преступления. Для точной оценки необходим сам процессуальный документ и результат обещанной прокурорской проверки.", en: "Media reported in April 2017 that investigators found no corpus delicti. The actual procedural decision and outcome of the promised prosecutorial review are needed to assess this." }, confidence: "documented" },
+      { title: { ru: "Версия о насильственной смерти", en: "Violent-death account" }, body: { ru: "Ранние публикации передавали сведения о признаках удушения и обстоятельствах обнаружения тела. Это журналистские сообщения и свидетельские слова, а не доступное платформе судебно-медицинское заключение.", en: "Early reports described signs of strangulation and the circumstances of discovery. These are media accounts and witness statements, not a forensic report available to this platform." }, confidence: "disputed" },
+      { title: { ru: "Самоубийство или несчастный случай", en: "Suicide or accident" }, body: { ru: "В доступных публикациях нет достаточных материалов, чтобы подтвердить или исключить эти объяснения. Не следует объявлять их установленными версиями следствия без первичного документа.", en: "Available reporting does not provide enough material to confirm or exclude these explanations. They should not be presented as established investigative theories without primary documentation." }, confidence: "unverified" }
+    ],
+    contradictions: [
+      { ru: "В декабре 2016 года дело называли нераскрытым, в январе 2017-го прокуратура говорила о продолжающемся расследовании, а в апреле сообщалось о прекращении дела.", en: "In December 2016 the case was described as unsolved; in January 2017 prosecutors said it was ongoing; in April reports said it had been discontinued." },
+      { ru: "Публичная формулировка «не усмотрели состава преступления» сама по себе не объясняет медицинскую причину смерти и не заменяет постановление о прекращении.", en: "The public phrase 'no corpus delicti' does not by itself explain the medical cause of death or replace the discontinuance order." }
+    ],
+    timeline: [
+      { date: "2016-12-02", text: { ru: "Обнаружено тело Виктора Яковенко; начато досудебное расследование.", en: "Viktor Yakovenko's body is found; pre-trial investigation begins." }, kind: "event" },
+      { date: "2016-12-07", text: { ru: "Tengrinews публикует материал с рассказом свидетеля осмотра.", en: "Tengrinews publishes an account from a scene witness." }, kind: "evidence" },
+      { date: "2016-12-23", text: { ru: "MGorod сообщает, что дело остаётся нераскрытым.", en: "MGorod reports that the case remains unsolved." }, kind: "evidence" },
+      { date: "2017-01-11", text: { ru: "Прокуратура подтверждает расследование по статье 99 УК РК.", en: "Prosecutors confirm an investigation under Article 99." }, kind: "evidence" },
+      { date: "2017-04-15", text: { ru: "Сообщается о прекращении дела; публично обсуждается законность решения.", en: "Discontinuance is reported; the legality of the decision is publicly questioned." }, kind: "decision" }
+    ],
+    locationIds: [],
+    entityIds: [],
+    sources: [
+      { label: "Tengrinews — 7 December 2016", url: "https://tengrinews.kz/crime/stali-izvestny-novye-detali-zagadocnoi-smerti-voditelia-307686/" },
+      { label: "MGorod — 23 December 2016", url: "https://mgorod.kz/news/ubijstvo-voditelya-selskogo-akima-v-zko-ostaetsya-neraskrytym" },
+      { label: "MGorod — 11 January 2017", url: "https://mgorod.kz/news/zhitel-zko-izbezhal-nakazaniya-za-razglashenie-podrobnostej-ubijstva-v-svyazi-s-amnestiej" },
+      { label: "Tengrinews — 15 April 2017", url: "https://tengrinews.kz/crime/zagadocnaia-smert-22-letnego-voditelia-akima-delo-zaslo-316160/" }
+    ]
   },
 ];
