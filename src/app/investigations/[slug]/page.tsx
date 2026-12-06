@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
 import { INVESTIGATIONS } from "@/lib/investigations";
@@ -64,6 +65,8 @@ export default async function InvestigationPage({ params }: Params) {
           {pick(inv.summary, locale)}
         </p>
       </header>
+
+      {inv.image && <div className="relative mt-6 aspect-[16/8] overflow-hidden border border-border/60 bg-black/30"><Image src={inv.image} alt={pick(inv.title, locale)} fill priority sizes="(max-width: 768px) 100vw, 1000px" className="object-cover" /></div>}
 
       {/* Facts and evidence */}
       <section className="mt-8 grid gap-5 lg:grid-cols-2">
@@ -203,6 +206,13 @@ export default async function InvestigationPage({ params }: Params) {
             </div>
           </div>
         )}
+      </section>
+
+      <section className="mt-8 border border-primary/30 bg-primary/[0.06] p-5">
+        <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-primary">COMMUNITY / FIELD NOTES</p>
+        <h2 className="mt-2 font-display text-xl font-medium">{locale === "en" ? "Continue the investigation" : "Продолжить расследование"}</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">{locale === "en" ? "Registered members can discuss this dossier, share source links and submit research leads in the community forum. Separate confirmed facts from personal hypotheses." : "Зарегистрированные участники могут обсуждать это досье, делиться ссылками на источники и предлагать новые зацепки на форуме. Отделяйте подтверждённые факты от личных гипотез."}</p>
+        <Link href={`/forum?case=${inv.slug}`} className="mt-4 inline-flex min-h-10 items-center border border-primary/50 bg-primary/10 px-4 font-mono text-[10px] uppercase tracking-[0.18em] text-primary transition-colors hover:bg-primary/20">{locale === "en" ? "Open community forum" : "Перейти к обсуждению"} →</Link>
       </section>
 
       {/* Sources */}
