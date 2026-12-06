@@ -436,8 +436,8 @@ export const INVESTIGATIONS: Investigation[] = [
         url: "https://www.nature.com/articles/d41586-019-00545-z",
       },
     ],
-  },,
-{
+  },
+  {
     id: "inv-yakovenko-shalgai",
     slug: "yakovenko-shalgai-2016",
     image: "/images/yakovenko-file.svg",
