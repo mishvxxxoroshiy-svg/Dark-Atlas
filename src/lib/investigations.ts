@@ -448,7 +448,7 @@ export const INVESTIGATIONS: Investigation[] = [
     summary: { ru: "22-летний водитель сельского акима был найден мёртвым в собственном доме в декабре 2016 года. Публичные сообщения о ходе дела противоречат друг другу: сначала оно числилось нераскрытым, затем сообщалось о прекращении расследования за отсутствием состава преступления. Досье собирает только проверяемые публикации и вопросы, требующие документов.", en: "A 22-year-old rural akim's driver was found dead at home in December 2016. Public reports conflict: first the case was described as unsolved, later as discontinued for lack of corpus delicti. This dossier collects verifiable reporting and questions that still require documents." },
     facts: [
       { ru: "Виктор Яковенко, 22 года, работал водителем в сельском акимате посёлка Шалгай Зеленовского района ЗКО.", en: "Viktor Yakovenko, 22, worked as a driver for the rural akimat in Shalgai, West Kazakhstan." },
-      { ru: "Тело обнаружили в его собственном доме 2 декабря 2016 года после того, как он не вышел на работу.", en: "His body was found at home on 2 December 2016 after he failed to report for work." },
+      { ru: "Тело обнаружили в его собственном доме в начале декабря 2016 года; в публикациях встречаются даты 1 и 2 декабря.", en: "His body was found at home on 2 December 2016 after he failed to report for work." },
       { ru: "В декабре 2016 года полиция сообщала, что дело о смерти молодого человека остаётся нераскрытым.", en: "In December 2016 police said the case remained unsolved." },
       { ru: "В январе 2017 года прокуратура подтверждала досудебное расследование по статье 99 УК РК; отдельно расследовалось разглашение данных следствия.", en: "In January 2017 the prosecutor's office confirmed a pre-trial investigation under Article 99; a separate inquiry concerned disclosure of investigative details." },
       { ru: "В апреле 2017 года Tengrinews сообщил о прекращении дела, поскольку следствие не усмотрело состава преступления.", en: "In April 2017 Tengrinews reported that the case had been discontinued because investigators found no corpus delicti." }
@@ -469,7 +469,7 @@ export const INVESTIGATIONS: Investigation[] = [
       { ru: "Публичная формулировка «не усмотрели состава преступления» сама по себе не объясняет медицинскую причину смерти и не заменяет постановление о прекращении.", en: "The public phrase 'no corpus delicti' does not by itself explain the medical cause of death or replace the discontinuance order." }
     ],
     timeline: [
-      { date: "2016-12-02", text: { ru: "Обнаружено тело Виктора Яковенко; начато досудебное расследование.", en: "Viktor Yakovenko's body is found; pre-trial investigation begins." }, kind: "event" },
+      { date: "2016-12-01/02", text: { ru: "Обнаружено тело Виктора Яковенко; начато досудебное расследование.", en: "Viktor Yakovenko's body is found; pre-trial investigation begins." }, kind: "event" },
       { date: "2016-12-07", text: { ru: "Tengrinews публикует материал с рассказом свидетеля осмотра.", en: "Tengrinews publishes an account from a scene witness." }, kind: "evidence" },
       { date: "2016-12-23", text: { ru: "MGorod сообщает, что дело остаётся нераскрытым.", en: "MGorod reports that the case remains unsolved." }, kind: "evidence" },
       { date: "2017-01-11", text: { ru: "Прокуратура подтверждает расследование по статье 99 УК РК.", en: "Prosecutors confirm an investigation under Article 99." }, kind: "evidence" },
