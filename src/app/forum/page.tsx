@@ -9,6 +9,7 @@ import { db } from "@/lib/store";
 import { pick } from "@/lib/types";
 import type { CategoryId } from "@/lib/types";
 import NewThreadForm from "./new-thread-form";
+import { INVESTIGATIONS } from "@/lib/investigations";
 
 export async function generateMetadata(): Promise<Metadata> {
   const store = await cookies();
@@ -16,7 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: `${dict(locale).nav.community} · Dark Atlas` };
 }
 
-export default async function ForumPage() {
+export default async function ForumPage({ searchParams }: { searchParams: Promise<{ case?: string }> }) {
+  const params = await searchParams;
   const store = await cookies();
   const locale = normalizeLocale(store.get("da-locale")?.value);
   const t = dict(locale).ui;
@@ -30,6 +32,8 @@ export default async function ForumPage() {
   });
 
   const categoryOptions = CATEGORIES.map((c) => ({ id: c.id, name: pick(c.name, locale) }));
+  const caseRecord = params.case ? INVESTIGATIONS.find((item) => item.slug === params.case) : undefined;
+  const caseContext = caseRecord ? { slug: caseRecord.slug, title: pick(caseRecord.title, locale) } : undefined;
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-14">
@@ -42,7 +46,7 @@ export default async function ForumPage() {
       </header>
 
       <div className="mt-8">
-        <NewThreadForm categories={categoryOptions} signedIn={Boolean(user)} />
+        <NewThreadForm categories={categoryOptions} signedIn={Boolean(user)} caseContext={caseContext} />
       </div>
 
       <section className="mt-8">
