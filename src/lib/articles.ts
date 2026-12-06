@@ -239,8 +239,8 @@ export const ARTICLES: Article[] = [
         url: "https://api.openalex.org/works?search=kazakhstan%20famine%20demography",
       },
     ],
-  },,
-{
+  },
+  {
     id: "art-yakovenko-shalgai",
     slug: "yakovenko-shalgai-2016",
     image: "/images/yakovenko-file.svg",
