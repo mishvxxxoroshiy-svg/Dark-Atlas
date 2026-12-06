@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ARTICLES } from "@/lib/articles";
 import { CATEGORIES, CONFIDENCE_STYLE, getCategory } from "@/lib/categories";
 import { dict, normalizeLocale } from "@/lib/i18n";
@@ -31,6 +32,7 @@ export default async function ArchivePage() {
               key={a.id}
               className="corner-frame group relative overflow-hidden rounded-sm border border-white/[0.075] bg-gradient-to-br from-white/[0.045] to-transparent p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:bg-white/[0.035]"
             >
+              {a.image && <Link href={`/archive/${a.slug}`} className="mb-5 block overflow-hidden border border-white/10 bg-black/30"><Image src={a.image} alt={pick(a.title, locale)} width={1200} height={680} className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-[1.025] sm:h-56" /></Link>}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[9px] uppercase tracking-[0.2em]">
                 <span style={{ color: cat.color }}>{pick(cat.name, locale)}</span>
                 <span className="text-muted-foreground/50">·</span>
